@@ -628,12 +628,18 @@ public class FloranHenchman extends AbstractGolem {
 
     @Override
     public boolean canAttack(LivingEntity target) {
-        return target != this.getOwner() && !this.isPackmate(target) && super.canAttack(target);
+        return target != this.getOwner() && !this.isPackmate(target) && !this.isOwnersAlly(target) && super.canAttack(target);
     }
 
     @Override
     protected boolean considersEntityAsAlly(Entity other) {
-        return this.isPackmate(other) || super.considersEntityAsAlly(other);
+        return this.isPackmate(other) || this.isOwnersAlly(other) || super.considersEntityAsAlly(other);
+    }
+
+    // Whether the summoner counts the other entity as an ally, such as a faction human's crewmates.
+    private boolean isOwnersAlly(Entity other) {
+        LivingEntity owner = this.getOwner();
+        return owner != null && owner != other && owner.isAlliedTo(other);
     }
 
     /** Whether the other entity is a Grovekeeper serving the same summoner. */
