@@ -143,6 +143,8 @@ public class FloranHenchman extends AbstractGolem {
 
     private static final double SUN_SPEED_PEAK = 0.3;
 
+    private static final Identifier PILOT_RUN_ID = Identifier.fromNamespaceAndPath(MmsOrigins.MOD_ID, "pilot_run");
+
     public FloranHenchman(EntityType<? extends AbstractGolem> type, Level level) {
         super(type, level);
         this.setPersistenceRequired();
@@ -358,6 +360,7 @@ public class FloranHenchman extends AbstractGolem {
         LivingEntity pilot = this.getControllingPassenger();
         this.tickMountMorph(level);
         this.tickRun(pilot);
+        this.updatePilotRun(pilot);
         if (pilot != null) {
             this.setTarget(null);
         }
@@ -399,6 +402,24 @@ public class FloranHenchman extends AbstractGolem {
         } else if (wantsRun && this.runCooldown <= 0) {
             this.runTicks = 0;
             this.entityData.set(RUNNING, true);
+        }
+    }
+
+    /**
+     * Gives a mob pilot's run the same {@link #RUN_SPEED_SCALE} a player's run gets through
+     * {@link #getRiddenSpeed}: a mob steers by pathfinding, which reads the speed attribute instead.
+     */
+    private void updatePilotRun(LivingEntity pilot) {
+        AttributeInstance speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
+        boolean boosted = pilot instanceof Mob && this.isRunning();
+        if (boosted == speed.hasModifier(PILOT_RUN_ID)) {
+            return;
+        }
+        if (boosted) {
+            speed.addTransientModifier(new AttributeModifier(
+                PILOT_RUN_ID, RUN_SPEED_SCALE - 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        } else {
+            speed.removeModifier(PILOT_RUN_ID);
         }
     }
 

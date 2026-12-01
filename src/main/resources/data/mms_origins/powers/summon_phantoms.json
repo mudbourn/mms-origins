@@ -46,12 +46,8 @@
 					"operation": "add"
 				},
 				{
-					"type": "origins:execute_command",
-					"command": "summon minecraft:phantom ~ ~3 ~ {Tags:[\"mms_origins.summoned\"]}"
-				},
-				{
-					"type": "origins:execute_command",
-					"command": "summon minecraft:phantom ~ ~3 ~ {Tags:[\"mms_origins.summoned\"]}"
+					"type": "mms_origins:summon_phantoms",
+					"count": 2
 				},
 				{
 					"type": "origins:execute_command",

@@ -43,6 +43,7 @@
     "PhantomDefendMixin",
     "PhantomForgetTargetMixin",
     "PhantomKinshipMixin",
+    "PhantomServeOwnerMixin",
     "PhantomUnseenMixin",
     "PiglinAttackTargetMixin",
     "PiglinBarterMixin",

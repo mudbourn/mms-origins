@@ -14,6 +14,7 @@ import info.mudbourn.mmsorigins.power.action.SmallFireballAction;
 import info.mudbourn.mmsorigins.power.action.WildfireShieldAction;
 import info.mudbourn.mmsorigins.power.action.SporeHazeAction;
 import info.mudbourn.mmsorigins.power.action.SummonHenchmenAction;
+import info.mudbourn.mmsorigins.power.action.SummonPhantomsAction;
 import info.mudbourn.mmsorigins.power.action.SurfaceAction;
 import info.mudbourn.mmsorigins.power.action.VenomPoisonAction;
 import info.mudbourn.mmsorigins.power.condition.CausticMarkedCondition;
@@ -72,6 +73,7 @@ public final class MmsPowerFactories {
         registerKeyGesture();
         registerResourceFraction();
         registerSummonHenchmen();
+        registerSummonPhantoms();
         registerHenchmenCount();
         registerCausticSpores();
         registerSporeHaze();
@@ -325,6 +327,17 @@ public final class MmsPowerFactories {
                 id,
                 HenchmenCountCondition.data(),
                 HenchmenCountCondition::condition));
+    }
+
+    private static void registerSummonPhantoms() {
+        Identifier id = id("summon_phantoms");
+        Registry.register(
+            ApoliRegistries.ENTITY_ACTION,
+            id,
+            new ActionFactory<Entity>(
+                id,
+                SummonPhantomsAction.data(),
+                SummonPhantomsAction::action));
     }
 
     private static void registerSummonHenchmen() {
