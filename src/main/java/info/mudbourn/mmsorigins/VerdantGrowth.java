@@ -6,6 +6,7 @@ import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
@@ -64,7 +65,7 @@ public final class VerdantGrowth {
 
     private static void hastenChunk(ServerLevel level, int chunkX, int chunkZ, int extraPerSection) {
         LevelChunk chunk = level.getChunkSource().getChunkNow(chunkX, chunkZ);
-        if (chunk == null) {
+        if (chunk == null || !level.shouldTickBlocksAt(ChunkPos.pack(chunkX, chunkZ))) {
             return;
         }
         RandomSource random = level.getRandom();
