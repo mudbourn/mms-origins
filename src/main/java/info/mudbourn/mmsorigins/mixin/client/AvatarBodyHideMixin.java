@@ -2,6 +2,7 @@ package info.mudbourn.mmsorigins.mixin.client;
 
 import info.mudbourn.mmsorigins.client.fur.FurModels;
 import info.mudbourn.mmsorigins.client.fur.FurState;
+import info.mudbourn.mmsrendercommon.client.armor.GeoArmor;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
@@ -14,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-// Hides the vanilla player parts a fur replaces, plus the hat under a worn helmet.
+// Hides the vanilla player parts a fur replaces, plus the hat under a helmet that covers it.
 @Mixin(PlayerModel.class)
 public abstract class AvatarBodyHideMixin {
 
@@ -43,7 +44,9 @@ public abstract class AvatarBodyHideMixin {
     @Unique
     private static boolean mmsOrigins$wearsHelmet(AvatarRenderState state) {
         Equippable equippable = state.headEquipment.get(DataComponents.EQUIPPABLE);
-        return equippable != null && equippable.slot() == EquipmentSlot.HEAD;
+        return equippable != null
+                && equippable.slot() == EquipmentSlot.HEAD
+                && !GeoArmor.keepsHat(state.headEquipment);
     }
 
     @Unique
