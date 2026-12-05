@@ -448,6 +448,8 @@
   "badge.mms_origins.hunter_physique.2": "Block reach is 1 block shorter.",
   "badge.mms_origins.hunter_physique.3": "Strength, or a pickaxe with Efficiency, lifts the mining penalties.",
   "badge.mms_origins.hunter_physique.4": "+2 hearts of max health.",
+  "power.mms_origins.deep_sight.name": "Deep Sight",
+  "power.mms_origins.deep_sight.description": "You see clearly underwater, even in the darkest depths.",
   "power.mms_origins.cat_vision.name": "Nocturnal",
   "power.mms_origins.cat_vision.description": "The dark holds no secrets from a hunter's eyes.",
   "badge.mms_origins.cat_vision.0": "Night vision while your claws are out.",
