@@ -1,5 +1,6 @@
 package info.mudbourn.mmsorigins;
 
+import info.mudbourn.mmsorigins.compat.BeastfolkAirRoll;
 import info.mudbourn.mmsorigins.compat.DummyActionOnHitBridge;
 import info.mudbourn.mmsorigins.compat.FishOfThievesFairyFishing;
 import info.mudbourn.mmsorigins.compat.HeavyNetheriteFrostResistance;
@@ -63,6 +64,7 @@ public class MmsOrigins implements ModInitializer {
         if (FabricLoader.getInstance().isModLoaded("mms_combat")) {
             LogoutBodyFurBridge.register();
             DummyActionOnHitBridge.register();
+            BeastfolkAirRoll.register();
         }
         if (FabricLoader.getInstance().isModLoaded("mms_dungeons")) {
             CorpseFurBridge.register();
