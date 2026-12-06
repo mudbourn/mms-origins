@@ -12,6 +12,7 @@
     "GrovekeeperRiderHideMixin",
     "GuardianBeamSubmitMixin",
     "GuardianRendererInvoker",
+    "HungerBarSkinMixin",
     "LavaSurfaceAlphaMixin",
     "LavaTranslucentLayerMixin",
     "LeafFormFovMixin",

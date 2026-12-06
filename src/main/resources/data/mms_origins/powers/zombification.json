@@ -100,12 +100,22 @@
       "type": "origins:and",
       "conditions": [
         {
-          "type": "origins:food"
+          "type": "origins:ingredient",
+          "ingredient": {
+            "tag": "mms_origins:hearty_meals"
+          }
         },
         {
           "type": "origins:ingredient",
           "ingredient": {
-            "tag": "mms_origins:zombie_diet"
+            "tag": "mms_origins:waste_food"
+          },
+          "inverted": true
+        },
+        {
+          "type": "origins:ingredient",
+          "ingredient": {
+            "tag": "mms_origins:ignore_diet"
           },
           "inverted": true
         },
@@ -117,6 +127,19 @@
           "inverted": true
         }
       ]
+    },
+    "condition": {
+      "type": "origins:resource",
+      "resource": "mms_origins:zombie_meter",
+      "comparison": ">=",
+      "compare_to": 600
+    }
+  },
+  "flesh_feasts": {
+    "type": "origins:prevent_block_use",
+    "block_condition": {
+      "type": "origins:in_tag",
+      "tag": "mms_origins:hearty_meals"
     },
     "condition": {
       "type": "origins:resource",
@@ -233,23 +256,38 @@
       "compare_to": 600
     }
   },
-  "flesh_appetite": {
-    "type": "origins:modify_food",
+  "rot_hardiness": {
+    "type": "origins:effect_immunity",
+    "effects": [
+      "minecraft:poison",
+      "minecraft:hunger"
+    ],
+    "condition": {
+      "type": "origins:resource",
+      "resource": "mms_origins:zombie_meter",
+      "comparison": ">=",
+      "compare_to": 600
+    }
+  },
+  "rot_saturation": {
+    "type": "origins:action_on_item_use",
+    "trigger_type": "finish",
     "item_condition": {
       "type": "origins:ingredient",
       "ingredient": {
-        "tag": "mms_origins:zombie_diet"
+        "item": "minecraft:rotten_flesh"
       }
     },
-    "food_modifier": {
-      "operation": "multiply_base",
-      "value": 1.0
+    "entity_action": {
+      "type": "origins:apply_effect",
+      "effect": {
+        "effect": "minecraft:saturation",
+        "duration": 6,
+        "amplifier": 0,
+        "show_icon": true,
+        "show_particles": false
+      }
     },
-    "saturation_modifier": {
-      "operation": "multiply_base",
-      "value": 1.0
-    },
-    "prevent_effects": false,
     "condition": {
       "type": "origins:resource",
       "resource": "mms_origins:zombie_meter",

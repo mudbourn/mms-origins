@@ -1,0 +1,15 @@
+{
+  "required": false,
+  "package": "info.mudbourn.mmsorigins.mixin.appleskin",
+  "compatibilityLevel": "JAVA_25",
+  "plugin": "info.mudbourn.mmsorigins.mixin.appleskin.AppleSkinMixinGate",
+  "client": [
+    "AppleSkinEdibleItemMixin",
+    "AppleSkinFoodTextureMixin",
+    "AppleSkinHudIconsMixin",
+    "AppleSkinTooltipIconsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

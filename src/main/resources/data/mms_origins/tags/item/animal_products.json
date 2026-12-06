@@ -1,0 +1,419 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:egg",
+    "minecraft:blue_egg",
+    "minecraft:brown_egg",
+    "minecraft:milk_bucket",
+    "minecraft:cake",
+    "minecraft:pumpkin_pie",
+    {
+      "id": "aerialhell:ruby_milk_bucket",
+      "required": false
+    },
+    {
+      "id": "alexscaves:chocolate_ice_cream",
+      "required": false
+    },
+    {
+      "id": "alexscaves:chocolate_ice_cream_scoop",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sweetberry_ice_cream",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sweetberry_ice_cream_scoop",
+      "required": false
+    },
+    {
+      "id": "alexscaves:vanilla_ice_cream",
+      "required": false
+    },
+    {
+      "id": "alexscaves:vanilla_ice_cream_scoop",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sundae",
+      "required": false
+    },
+    {
+      "id": "alexscaves:hot_chocolate_bottle",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:cheesy_pasta",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:cocoa_fudge",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:creamy_onion_soup",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:dread_nog",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:egg_grog",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:fiery_fondue_pot",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:flaxen_cheese_wedge",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:flaxen_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:unripe_flaxen_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:scarlet_cheese_wedge",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:scarlet_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:unripe_scarlet_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:ham_and_cheese_sandwich",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:horror_lasagna",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:pizza",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:pizza_slice",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:quiche",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:quiche_slice",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:scarlet_pierogi",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:vegetable_omelet",
+      "required": false
+    },
+    {
+      "id": "casualness_delight:cheese_wheel_slice",
+      "required": false
+    },
+    {
+      "id": "eastersdelight:boiled_blue_egg",
+      "required": false
+    },
+    {
+      "id": "eastersdelight:boiled_brown_egg",
+      "required": false
+    },
+    {
+      "id": "eastersdelight:boiled_egg",
+      "required": false
+    },
+    {
+      "id": "eastersdelight:chocolate_egg",
+      "required": false
+    },
+    {
+      "id": "eastersdelight:dyed_egg",
+      "required": false
+    },
+    {
+      "id": "eastersdelight:egg_slice",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cheese_sandwich",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cheese_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:bacon_and_eggs",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cake_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:pie_crust",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:apple_pie",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:apple_pie_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:chocolate_pie",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:chocolate_pie_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:egg_sandwich",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:fried_egg",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:fried_rice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:glow_berry_custard",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:hot_cocoa",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:milk_bottle",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:pumpkin_pie_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:sweet_berry_cheesecake",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:sweet_berry_cheesecake_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:stuffed_potato",
+      "required": false
+    },
+    {
+      "id": "healingsoup:chocolate_milk",
+      "required": false
+    },
+    {
+      "id": "moredelight:chicken_sandwich_with_egg_and_tomato",
+      "required": false
+    },
+    {
+      "id": "moredelight:creamy_pasta_with_chicken_cuts",
+      "required": false
+    },
+    {
+      "id": "moredelight:creamy_pasta_with_ham",
+      "required": false
+    },
+    {
+      "id": "moredelight:diced_potatoes_with_egg_and_tomato",
+      "required": false
+    },
+    {
+      "id": "moredelight:egg_with_bacon_sandwich",
+      "required": false
+    },
+    {
+      "id": "moredelight:hamburger_with_cheese",
+      "required": false
+    },
+    {
+      "id": "moredelight:hamburger_with_egg",
+      "required": false
+    },
+    {
+      "id": "moredelight:loaded_hamburger",
+      "required": false
+    },
+    {
+      "id": "moredelight:mashed_potatoes",
+      "required": false
+    },
+    {
+      "id": "moredelight:omelette",
+      "required": false
+    },
+    {
+      "id": "moredelight:potato_salad",
+      "required": false
+    },
+    {
+      "id": "moredelight:toast_with_cheese",
+      "required": false
+    },
+    {
+      "id": "moredelight:toast_with_egg",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:batter",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:fried_dough",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:fruit_beignet",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:potato_salad",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_cheesecake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_cheesecake_slice",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:coffee_cheesecake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:coffee_cheesecake_slice",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:syrup_cheesecake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:syrup_cheesecake_slice",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:pancake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:pancakes",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_pancake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_pancakes",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:chocolate_pancake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:chocolate_pancakes",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:coffee_pancake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:coffee_pancakes",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:honey_pancake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:honey_pancakes",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:pumpkin_pancake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:pumpkin_pancakes",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:vegetable_pancake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:vegetable_pancakes",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:milk_coffee",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:honey_coffee",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:chocolate_coffee",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:syrup_coffee",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:pumpkin_coffee",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_coffee",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:blueberry_pie",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:green_apple_pie",
+      "required": false
+    },
+    {
+      "id": "netherdescent:crimson_berry_pie",
+      "required": false
+    }
+  ]
+}

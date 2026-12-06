@@ -2,13 +2,17 @@ package info.mudbourn.mmsorigins.effect;
 
 import info.mudbourn.mmsorigins.MmsOrigins;
 import java.util.Map;
+import java.util.Optional;
 import java.util.WeakHashMap;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,13 +33,19 @@ public final class Venom {
 
     public static final int LOCKOUT_TICKS = 140;
 
+    private static final Identifier VENOM_EFFECT = Identifier.fromNamespaceAndPath(
+        "fangs_n_claws",
+        "venom");
+    private static final Identifier MITHRIDATIC_EFFECT = Identifier.fromNamespaceAndPath(
+        "fangs_n_claws",
+        "mithridatic");
+
     private static final Map<LivingEntity, Long> WINDOWS = new WeakHashMap<>();
     private static final Map<LivingEntity, Long> LAST_DOSE = new WeakHashMap<>();
 
     private Venom() {
     }
 
-    /** Gives the mob poison and opens its venom window, unless it was dosed within the lockout. */
     public static void apply(LivingEntity target, int duration, int amplifier) {
         long now = target.level().getGameTime();
         Long last = LAST_DOSE.get(target);
@@ -43,8 +53,18 @@ public final class Venom {
             return;
         }
         LAST_DOSE.put(target, now);
+        Optional<Holder.Reference<MobEffect>> venom = BuiltInRegistries.MOB_EFFECT.get(VENOM_EFFECT);
+        if (venom.isPresent()) {
+            boolean immune = BuiltInRegistries.MOB_EFFECT.get(MITHRIDATIC_EFFECT)
+                .map(target::hasEffect)
+                .orElse(false);
+            if (!immune) {
+                target.addEffect(new MobEffectInstance(venom.get(), duration, 0), null);
+            }
+            return;
+        }
         target.addEffect(new MobEffectInstance(MobEffects.POISON, duration, amplifier), null);
-        WINDOWS.put(target, target.level().getGameTime() + duration);
+        WINDOWS.put(target, now + duration);
     }
 
     /** True while the mob's current poison came from venom. */

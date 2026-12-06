@@ -1,0 +1,40 @@
+{
+  "type": "origins:multiple",
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "mms_origins:textures/gui/badge/arrow_up.png",
+      "text": {
+        "translate": "badge.mms_origins.forager.0"
+      }
+    }
+  ],
+  "forage": {
+    "type": "mms_origins:edible_item",
+    "item_condition": {
+      "type": "origins:ingredient",
+      "ingredient": {
+        "tag": "mms_origins:forage"
+      }
+    },
+    "consume_sound": "minecraft:entity.generic.eat",
+    "nutrition": 1,
+    "saturation": 0.3,
+    "eat_seconds": 0.8,
+    "use_action": "eat"
+  },
+  "hay": {
+    "type": "mms_origins:edible_item",
+    "item_condition": {
+      "type": "origins:ingredient",
+      "ingredient": {
+        "item": "minecraft:hay_block"
+      }
+    },
+    "consume_sound": "minecraft:entity.generic.eat",
+    "nutrition": 9,
+    "saturation": 0.6,
+    "eat_seconds": 3.2,
+    "use_action": "eat"
+  }
+}

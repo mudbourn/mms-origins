@@ -24,3 +24,16 @@ The Grovekeeper's jungle textures (`grovekeeper.png` and `grovekeeper_layer.png`
 under `assets/mms_origins/textures/entity/`) are the jungle creaking textures from
 DialingSpoon527's Grafted Creaking (https://github.com/19Phin/Grafted-Creaking),
 used unmodified under the MIT License; see `licenses/NOTICE-GraftedCreaking.txt`.
+
+The diet hunger bar icons under `assets/mms_origins/textures/gui/sprites/hud/hunger/`
+and `assets/mms_origins/textures/gui/appleskin/` come from these resource packs,
+used unmodified:
+
+- Raw meat (carnivores): Raw Meat Hunger Bar by thatenbypan
+  (https://modrinth.com/resourcepack/raw-meat-hunger-bar). All Rights Reserved;
+  these files remain the property of their creator and are not covered by
+  mms-origins' MIT License.
+- Melon (Verdant Diet): Melon Hunger Bar by Teni.
+- Carrot (Vegetarian): Carrot Hunger Bar by Xpoxy.
+- Fuel (Blazeborn): the "energy" hunger bar pack, author unknown.
+- Paws (Saprophyte): Pawsome pack 2.0, author unknown.

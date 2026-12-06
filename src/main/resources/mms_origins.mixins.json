@@ -13,6 +13,7 @@
     "AvianPeaceMixin",
     "AvianSlowRegenMixin",
     "FlightSpeedCapMixin",
+    "FoodInversionMixin",
     "LeafFormSwimMixin",
     "PreventItemUseFinishMixin",
     "ShulkerBulletGroundingMixin",

@@ -1,32 +1,62 @@
 {
-  "type": "origins:prevent_item_use",
-  "item_condition": {
-    "type": "origins:and",
-    "conditions": [
-      {
-        "type": "origins:or",
-        "conditions": [
-          {
-            "type": "origins:ingredient",
-            "ingredient": {
-              "tag": "mms_origins:meat"
-            }
-          },
-          {
-            "type": "origins:meat"
-          }
-        ]
-      },
-      {
-        "type": "origins:food"
-      },
-      {
-        "type": "origins:ingredient",
-        "ingredient": {
-          "tag": "mms_origins:ignore_diet"
-        },
-        "inverted": true
+  "type": "origins:multiple",
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "mms_origins:textures/gui/badge/arrow_down.png",
+      "text": {
+        "translate": "badge.mms_origins.vegetarian.0"
       }
-    ]
+    }
+  ],
+  "food": {
+    "type": "origins:prevent_item_use",
+    "item_condition": {
+      "type": "origins:or",
+      "conditions": [
+        {
+          "type": "origins:and",
+          "conditions": [
+            {
+              "type": "origins:or",
+              "conditions": [
+                {
+                  "type": "origins:ingredient",
+                  "ingredient": {
+                    "tag": "mms_origins:meat"
+                  }
+                },
+                {
+                  "type": "origins:meat"
+                }
+              ]
+            },
+            {
+              "type": "origins:food"
+            },
+            {
+              "type": "origins:ingredient",
+              "ingredient": {
+                "tag": "mms_origins:ignore_diet"
+              },
+              "inverted": true
+            }
+          ]
+        },
+        {
+          "type": "origins:ingredient",
+          "ingredient": {
+            "tag": "mms_origins:animal_products"
+          }
+        }
+      ]
+    }
+  },
+  "cake": {
+    "type": "origins:prevent_block_use",
+    "block_condition": {
+      "type": "origins:in_tag",
+      "tag": "mms_origins:animal_products"
+    }
   }
 }

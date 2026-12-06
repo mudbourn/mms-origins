@@ -1,0 +1,62 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cake",
+    {
+      "id": "#minecraft:candle_cakes",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:apple_pie",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:chocolate_pie",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:sweet_berry_cheesecake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_cheesecake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:coffee_cheesecake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:syrup_cheesecake",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:quiche",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:pizza",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:flaxen_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:scarlet_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:blueberry_pie",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:green_apple_pie",
+      "required": false
+    },
+    {
+      "id": "netherdescent:crimson_berry_pie",
+      "required": false
+    }
+  ]
+}

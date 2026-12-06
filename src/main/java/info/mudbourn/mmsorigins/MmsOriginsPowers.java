@@ -266,6 +266,13 @@ public final class MmsOriginsPowers {
         return entity.entityTags().contains(DOWNED_TAG);
     }
 
+    public static final PowerType<?> FRESH_KILL =
+        new PowerTypeReference<>(Identifier.fromNamespaceAndPath(MmsOrigins.MOD_ID, "arachnid_diet"));
+    public static final PowerType<?> ROT_EATER =
+        new PowerTypeReference<>(Identifier.fromNamespaceAndPath(MmsOrigins.MOD_ID, "saprophyte_diet"));
+    public static final PowerType<?> TURNED_CRAVING =
+        new PowerTypeReference<>(Identifier.fromNamespaceAndPath(MmsOrigins.MOD_ID, "zombification_flesh_craving"));
+
     /** Whether the entity holds the power at all, active or not, by a single map lookup. */
     public static boolean holds(Entity entity, PowerType<?> type) {
         PowerHolderComponent component = PowerHolderComponent.KEY.getNullable(entity);

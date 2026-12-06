@@ -1,0 +1,48 @@
+{
+  "type": "origins:multiple",
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "mms_origins:textures/gui/badge/info.png",
+      "text": {
+        "translate": "badge.mms_origins.natural_pilot.0"
+      }
+    },
+    {
+      "type": "origins:tooltip",
+      "sprite": "mms_origins:textures/gui/badge/arrow_down.png",
+      "text": {
+        "translate": "badge.mms_origins.natural_pilot.1"
+      }
+    }
+  ],
+  "frail_riding": {
+    "type": "origins:modify_damage_taken",
+    "modifier": {
+      "name": "Grovekeeper rider frailty",
+      "value": 0.15,
+      "operation": "multiply_total"
+    },
+    "condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:resource",
+          "resource": "mms_origins:leaf_form_morph",
+          "comparison": ">=",
+          "compare_to": 10
+        },
+        {
+          "type": "origins:riding",
+          "bientity_condition": {
+            "type": "origins:target_condition",
+            "condition": {
+              "type": "origins:entity_type",
+              "entity_type": "mms_origins:floran_henchman"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

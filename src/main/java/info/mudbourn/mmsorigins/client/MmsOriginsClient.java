@@ -1,5 +1,8 @@
 package info.mudbourn.mmsorigins.client;
 
+import info.mudbourn.mmsorigins.network.FoodSwapsPayload;
+import info.mudbourn.mmsorigins.power.FoodInversion;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import info.mudbourn.mmsorigins.AvianClimb;
 import info.mudbourn.mmsorigins.client.beastfolk.BeastfolkFeatureRenderer;
 import info.mudbourn.mmsorigins.client.beastfolk.ClawsModel;
@@ -55,6 +58,9 @@ public class MmsOriginsClient implements ClientModInitializer {
                     }
                 });
         GuardianBeamClient.register();
+        ClientPlayNetworking.registerGlobalReceiver(
+            FoodSwapsPayload.TYPE,
+            (payload, context) -> FoodInversion.receive(payload.swaps()));
         WebLines.register();
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             LavaViewState.tick(client);

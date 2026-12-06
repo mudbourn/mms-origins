@@ -1,6 +1,7 @@
 package info.mudbourn.mmsorigins;
 
 import info.mudbourn.mmsorigins.compat.BeastfolkAirRoll;
+import info.mudbourn.mmsorigins.power.FoodInversion;
 import info.mudbourn.mmsorigins.compat.DummyActionOnHitBridge;
 import info.mudbourn.mmsorigins.compat.FishOfThievesFairyFishing;
 import info.mudbourn.mmsorigins.compat.HeavyNetheriteFrostResistance;
@@ -52,6 +53,7 @@ public class MmsOrigins implements ModInitializer {
         SporeHaze.register();
         CultivateStoneAction.register();
         GuardianBeam.register();
+        FoodInversion.register();
         PhantomCrash.register();
         WebReel.register();
         LaunchAction.register();

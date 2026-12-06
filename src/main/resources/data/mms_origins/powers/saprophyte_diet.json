@@ -1,5 +1,5 @@
 {
-  "type": "origins:prevent_item_use",
+  "type": "origins:multiple",
   "badges": [
     {
       "type": "origins:tooltip",
@@ -23,33 +23,39 @@
       }
     }
   ],
-  "item_condition": {
-    "type": "origins:and",
-    "conditions": [
-      {
-        "type": "origins:food"
-      },
-      {
-        "type": "origins:ingredient",
-        "ingredient": {
-          "tag": "mms_origins:waste_food"
+  "meals": {
+    "type": "origins:prevent_item_use",
+    "item_condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:ingredient",
+          "ingredient": {
+            "tag": "mms_origins:hearty_meals"
+          }
         },
-        "inverted": true
-      },
-      {
-        "type": "origins:ingredient",
-        "ingredient": {
-          "tag": "mms_origins:ignore_diet"
+        {
+          "type": "origins:ingredient",
+          "ingredient": {
+            "tag": "mms_origins:waste_food"
+          },
+          "inverted": true
         },
-        "inverted": true
-      },
-      {
-        "type": "origins:ingredient",
-        "ingredient": {
-          "item": "minecraft:shroomlight"
-        },
-        "inverted": true
-      }
-    ]
+        {
+          "type": "origins:ingredient",
+          "ingredient": {
+            "tag": "mms_origins:ignore_diet"
+          },
+          "inverted": true
+        }
+      ]
+    }
+  },
+  "feasts": {
+    "type": "origins:prevent_block_use",
+    "block_condition": {
+      "type": "origins:in_tag",
+      "tag": "mms_origins:hearty_meals"
+    }
   }
 }
