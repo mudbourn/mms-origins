@@ -98,19 +98,6 @@
       "compare_to": 0
     }
   },
-  "jump_lock": {
-    "type": "origins:modify_jump",
-    "modifier": {
-      "operation": "multiply_total",
-      "value": -1
-    },
-    "condition": {
-      "type": "origins:resource",
-      "resource": "mms_origins:cold_blooded_dash_lock",
-      "comparison": ">",
-      "compare_to": 0
-    }
-  },
   "dash_step": {
     "type": "origins:conditioned_attribute",
     "modifier": {
