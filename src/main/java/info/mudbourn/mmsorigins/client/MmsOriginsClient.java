@@ -19,6 +19,7 @@ import info.mudbourn.mmsorigins.client.wings.WingsFeatureRenderer;
 import info.mudbourn.mmsorigins.entity.MmsEntities;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
@@ -62,6 +63,9 @@ public class MmsOriginsClient implements ClientModInitializer {
             FoodSwapsPayload.TYPE,
             (payload, context) -> FoodInversion.receive(payload.swaps()));
         WebLines.register();
+        if (FabricLoader.getInstance().isModLoaded("combat_roll")) {
+            AirRollGate.register();
+        }
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             LavaViewState.tick(client);
             FlightSurge.tick(client);
