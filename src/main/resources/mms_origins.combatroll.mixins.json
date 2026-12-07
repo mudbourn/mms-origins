@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "package": "info.mudbourn.mmsorigins.mixin.combatroll",
+  "compatibilityLevel": "JAVA_25",
+  "plugin": "info.mudbourn.mmsorigins.mixin.combatroll.CombatRollMixinGate",
+  "client": [
+    "GroundRollJumpMixin",
+    "GroundRollStartMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

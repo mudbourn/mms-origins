@@ -24,6 +24,8 @@ public final class MmsSounds {
     public static final SoundEvent BEASTFOLK_FOX_DEATH = register("beastfolk.fox_death");
     public static final SoundEvent BEASTFOLK_FOX_COLLARLESS_HURT = register("beastfolk.fox_collarless_hurt");
     public static final SoundEvent BEASTFOLK_FOX_COLLARLESS_DEATH = register("beastfolk.fox_collarless_death");
+    public static final SoundEvent BEASTFOLK_WOLF_LUNGE = register("beastfolk.wolf_lunge");
+    public static final SoundEvent BEASTFOLK_FOX_LUNGE = register("beastfolk.fox_lunge");
 
     public static final SoundEvent FLORAN_HURT = register("floran.hurt");
     public static final SoundEvent FLORAN_DEATH = register("floran.death");

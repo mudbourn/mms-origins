@@ -48,7 +48,13 @@ public final class ShulkerBulletAction {
         Vec3 look = caster.getLookAngle();
         bullet.setPos(eye.x + look.x, eye.y + look.y - 0.2, eye.z + look.z);
         level.addFreshEntity(bullet);
-        level.playSound(null, caster.getX(), caster.getY(), caster.getZ(), SoundEvents.SHULKER_SHOOT, SoundSource.PLAYERS, 1.0F, 1.0F);
+        level.playSound(
+            null,
+            caster,
+            SoundEvents.SHULKER_SHOOT,
+            SoundSource.PLAYERS,
+            1.0F,
+            1.0F);
         Consumer<Entity> onFire = data.get("on_fire");
         if (onFire != null) {
             onFire.accept(caster);

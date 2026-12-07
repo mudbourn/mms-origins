@@ -285,8 +285,13 @@ public final class GrappleHookPower extends Power implements Active {
 
     private void playShot(Player player) {
         if (sound != null && player.level() instanceof ServerLevel level) {
-            level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                sound, SoundSource.PLAYERS, 0.6F, 1.4F);
+            level.playSound(
+                null,
+                player,
+                sound,
+                SoundSource.PLAYERS,
+                0.6F,
+                1.4F);
         }
     }
 

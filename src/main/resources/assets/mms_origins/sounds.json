@@ -149,5 +149,15 @@
         "pitch": 0.8
       }
     ]
+  },
+  "beastfolk.wolf_lunge": {
+    "sounds": [
+      "mms_origins:beastfolk/wolf_lunge"
+    ]
+  },
+  "beastfolk.fox_lunge": {
+    "sounds": [
+      "mms_origins:beastfolk/fox_lunge"
+    ]
   }
 }

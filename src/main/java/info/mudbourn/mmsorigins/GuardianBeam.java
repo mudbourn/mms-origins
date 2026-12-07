@@ -86,8 +86,13 @@ public final class GuardianBeam {
             channel = new Channel(caster, target.getId());
             CHANNELS.put(caster.getUUID(), channel);
             broadcast(caster, new GuardianBeamPayload(caster.getId(), target.getId(), chargeTicks));
-            level.playSound(null, caster.getX(), caster.getY(), caster.getZ(),
-                SoundEvents.GUARDIAN_ATTACK, SoundSource.PLAYERS, 1.0F, 1.0F);
+            level.playSound(
+                null,
+                caster,
+                SoundEvents.GUARDIAN_ATTACK,
+                SoundSource.PLAYERS,
+                1.0F,
+                1.0F);
         }
         channel.lastHeld = level.getServer().getTickCount();
         if (++channel.ticks < chargeTicks) {
@@ -155,8 +160,13 @@ public final class GuardianBeam {
             Vec3 at = from.add(step.scale((double) i / points));
             level.sendParticles(ParticleTypes.GLOW, at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
         }
-        level.playSound(null, victim.getX(), victim.getY(), victim.getZ(),
-            SoundEvents.GUARDIAN_HURT, SoundSource.PLAYERS, 0.6F, 1.4F);
+        level.playSound(
+            null,
+            victim,
+            SoundEvents.GUARDIAN_HURT,
+            SoundSource.PLAYERS,
+            0.6F,
+            1.4F);
     }
 
     private static boolean isChainVictim(LivingEntity caster, LivingEntity target, LivingEntity other) {

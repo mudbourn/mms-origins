@@ -170,8 +170,13 @@ public final class NatureReclaimPower extends Power implements Active {
         }
         charge++;
         if (charge == soundDelay && chargingSound != null) {
-            level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                chargingSound, SoundSource.PLAYERS, 0.7f, 1.0f);
+            level.playSound(
+                null,
+                player,
+                chargingSound,
+                SoundSource.PLAYERS,
+                0.7f,
+                1.0f);
         }
         if (charge > soundDelay) {
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
@@ -260,8 +265,13 @@ public final class NatureReclaimPower extends Power implements Active {
                 spend(player, sun, sunCost);
                 lastCast = level.getGameTime();
                 if (finishSound != null) {
-                    level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                        finishSound, SoundSource.PLAYERS, 0.8f, 1.0f);
+                    level.playSound(
+                        null,
+                        player,
+                        finishSound,
+                        SoundSource.PLAYERS,
+                        0.8f,
+                        1.0f);
                 }
                 level.sendParticles(ParticleTypes.COMPOSTER,
                     player.getX(), player.getY() + 1.0, player.getZ(), 24, 0.4, 0.6, 0.4, 0.1);

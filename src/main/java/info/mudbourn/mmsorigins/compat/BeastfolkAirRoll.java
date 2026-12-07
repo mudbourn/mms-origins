@@ -2,43 +2,39 @@ package info.mudbourn.mmsorigins.compat;
 
 import info.mudbourn.mmscombat.roll.RollTuning;
 import info.mudbourn.mmsorigins.MmsOriginsPowers;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.minecraft.server.MinecraftServer;
+import info.mudbourn.mmsorigins.fur.FurResolver;
+import info.mudbourn.mmsorigins.sound.MmsSounds;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 
-import java.util.Iterator;
-import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
-
-// Charges a beastfolk 30% more roll hunger the first time a roll leaves the ground.
 public final class BeastfolkAirRoll {
 
     private static final float EXTRA_SHARE = 0.3F;
-    private static final Set<UUID> PENDING = ConcurrentHashMap.newKeySet();
+    private static final Identifier FOX_TAIL = Identifier.fromNamespaceAndPath(
+        "mms_origins",
+        "beastfolk_tail_fox");
 
     private BeastfolkAirRoll() {
     }
 
     public static void register() {
-        RollTuning.addStartHook(player -> {
-            if (MmsOriginsPowers.holds(player, MmsOriginsPowers.BEAST_TONGUE)) {
-                PENDING.add(player.getUUID());
-            }
-        });
-        ServerTickEvents.END_SERVER_TICK.register(BeastfolkAirRoll::tick);
+        RollTuning.addStartHook(BeastfolkAirRoll::lunge);
     }
 
-    private static void tick(MinecraftServer server) {
-        Iterator<UUID> it = PENDING.iterator();
-        while (it.hasNext()) {
-            ServerPlayer player = server.getPlayerList().getPlayer(it.next());
-            if (player == null || !RollTuning.rolling(player)) {
-                it.remove();
-            } else if (!player.onGround()) {
-                player.causeFoodExhaustion(RollTuning.exhaustOnRoll() * EXTRA_SHARE);
-                it.remove();
-            }
+    private static void lunge(ServerPlayer player) {
+        if (player.onGround() || !MmsOriginsPowers.holds(player, MmsOriginsPowers.BEAST_TONGUE)) {
+            return;
         }
+        player.causeFoodExhaustion(RollTuning.exhaustOnRoll() * EXTRA_SHARE);
+        player.level().playSound(
+            null,
+            player,
+            FOX_TAIL.equals(FurResolver.tailOption(player))
+                ? MmsSounds.BEASTFOLK_FOX_LUNGE
+                : MmsSounds.BEASTFOLK_WOLF_LUNGE,
+            SoundSource.PLAYERS,
+            1.0F,
+            1.0F);
     }
 }

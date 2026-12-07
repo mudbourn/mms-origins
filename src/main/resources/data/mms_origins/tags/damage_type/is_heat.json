@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "scorchful:heat"
+    {
+      "id": "scorchful:heat",
+      "required": false
+    }
   ]
 }

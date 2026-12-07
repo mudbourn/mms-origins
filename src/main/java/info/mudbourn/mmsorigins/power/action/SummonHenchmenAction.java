@@ -78,9 +78,7 @@ public final class SummonHenchmenAction {
         if (channel.ticks == 0) {
             level.playSound(
                 null,
-                owner.getX(),
-                owner.getY(),
-                owner.getZ(),
+                owner,
                 SoundEvents.EVOKER_PREPARE_SUMMON,
                 SoundSource.PLAYERS,
                 1.0f,
@@ -164,7 +162,13 @@ public final class SummonHenchmenAction {
             henchman.empower();
         }
         level.addFreshEntity(henchman);
-        henchman.playSound(SoundEvents.CREAKING_SPAWN, 1.0f, 1.0f);
+        henchman.level().playSound(
+            null,
+            henchman,
+            SoundEvents.CREAKING_SPAWN,
+            henchman.getSoundSource(),
+            1.0f,
+            1.0f);
         return henchman;
     }
 

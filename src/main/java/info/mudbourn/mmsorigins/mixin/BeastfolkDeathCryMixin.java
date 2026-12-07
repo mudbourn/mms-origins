@@ -36,8 +36,13 @@ public abstract class BeastfolkDeathCryMixin {
         if (!MmsOriginsPowers.BEAST_TONGUE.isActive(player)) {
             return;
         }
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
-            mmsOrigins$cry(player), SoundSource.PLAYERS, 1.0F, 1.0F);
+        player.level().playSound(
+            null,
+            player,
+            mmsOrigins$cry(player),
+            SoundSource.PLAYERS,
+            1.0F,
+            1.0F);
     }
 
     @Unique

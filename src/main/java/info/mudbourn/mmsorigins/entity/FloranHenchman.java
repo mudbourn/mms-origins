@@ -351,7 +351,13 @@ public class FloranHenchman extends AbstractGolem {
                 0.05);
         }
         if (this.mountTicks == 0) {
-            this.playSound(SoundEvents.AZALEA_LEAVES_PLACE, 1.0f, 1.2f);
+            this.level().playSound(
+                null,
+                this,
+                SoundEvents.AZALEA_LEAVES_PLACE,
+                this.getSoundSource(),
+                1.0f,
+                1.2f);
         }
     }
 
@@ -506,7 +512,13 @@ public class FloranHenchman extends AbstractGolem {
             return false;
         }
         this.mountTicks = MOUNT_MORPH_TICKS;
-        this.playSound(SoundEvents.AZALEA_LEAVES_PLACE, 1.0f, 0.9f);
+        this.level().playSound(
+            null,
+            this,
+            SoundEvents.AZALEA_LEAVES_PLACE,
+            this.getSoundSource(),
+            1.0f,
+            0.9f);
         return true;
     }
 
@@ -736,7 +748,13 @@ public class FloranHenchman extends AbstractGolem {
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        this.playSound(SoundEvents.CREAKING_STEP, 0.15f, 1.0f);
+        this.level().playSound(
+            null,
+            this,
+            SoundEvents.CREAKING_STEP,
+            this.getSoundSource(),
+            0.15f,
+            1.0f);
     }
 
     @Override

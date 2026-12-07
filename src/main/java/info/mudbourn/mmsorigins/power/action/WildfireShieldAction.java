@@ -30,8 +30,13 @@ public final class WildfireShieldAction {
         shield.setPos(eye.x + look.x, eye.y + look.y - 0.1, eye.z + look.z);
         shield.shoot(look.x, look.y, look.z, data.getFloat("speed"), 0.0F);
         level.addFreshEntity(shield);
-        level.playSound(null, caster.getX(), caster.getY(), caster.getZ(),
-            WildfireSounds.get(WildfireSounds.SHOOT), SoundSource.PLAYERS, 1.0F, 1.0F);
+        level.playSound(
+            null,
+            caster,
+            WildfireSounds.get(WildfireSounds.SHOOT),
+            SoundSource.PLAYERS,
+            1.0F,
+            1.0F);
     }
 
     private WildfireShieldAction() {

@@ -109,9 +109,7 @@ public class ItemStackConsumeMixin {
         if (finishSound != null && !level.isClientSide()) {
             level.playSound(
                 null,
-                entity.getX(),
-                entity.getY(),
-                entity.getZ(),
+                entity,
                 finishSound,
                 entity.getSoundSource(),
                 0.5f,

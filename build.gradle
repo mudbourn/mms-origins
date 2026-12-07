@@ -58,6 +58,7 @@ dependencies {
     compileOnly files("libs/26.3/thermoo-fabric-10.1.5.jar")
     compileOnly files("libs/26.3/yumi-commons-core-2.0.0.jar")
     compileOnly files("libs/26.3/yumi-commons-event-2.0.0.jar")
+    compileOnly files("libs/26.3/combat_roll-fabric-3.0.1+26.3.jar")
 
     // Friends and Foes' wildfire model, texture and sounds drawn for the Blazeborn's wildfire shield.
     compileOnly files("libs/26.3/friendsandfoes-fabric-5.0.5+mc26.3.jar")
