@@ -1,0 +1,51 @@
+Water Resistance Potion
+https://codeberg.org/Alliegaytor/water-resistance-potion
+Copyright (c) Alliegaytor
+Licensed under the GNU Lesser General Public License v3.0 only (LGPL-3.0-only),
+mod id hwr, version 1.6.1+26.2.
+
+mms-origins is under the same license; see LICENSE and COPYING in the project
+root.
+
+Files taken, and what was changed:
+
+  assets/hwr/textures/mob_effect/water_resistance.png
+    -> src/main/resources/assets/mms_origins/textures/mob_effect/water_resistance.png
+    Unmodified.
+
+  assets/hwr/lang/en_us.json (effect and potion names)
+    -> src/main/resources/assets/mms_origins/lang/en_us.json
+    The effect key moved to effect.mms_origins.water_resistance. The potion
+    keys are unchanged. The config screen keys were dropped.
+
+  xyz/alycat/hwr/effect/ModStatusEffects, WaterResistanceEffect
+    -> info/mudbourn/mmsorigins/effect/MmsMobEffects, WaterResistanceMobEffect
+    Registered as mms_origins:water_resistance with the purple colour hardcoded.
+
+  xyz/alycat/hwr/effect/ModStatusEffectInstance, potion/ModPotions,
+  loot/ModLootTableModifiers
+    -> info/mudbourn/mmsorigins/effect/MmsPotions
+    Registered as mms_origins:water_resistance_potion and
+    mms_origins:long_water_resistance_potion. The sponge brewing recipe and the
+    chest loot chances are hardcoded in place of the owo-lib config.
+
+  xyz/alycat/hwr/mixin/LivingEntityMixin, LivingEntityMixinOrigins
+    -> info/mudbourn/mmsorigins/mixin/WaterResistanceDodgeMixin
+    Merged into one mixin. The water sensitivity check is wrapped instead of
+    cancelling the rest of the tick, and the Origins gate is removed because
+    Origins is a hard dependency.
+
+  xyz/alycat/hwr/mixin/ConsumableComponentMixin
+    -> info/mudbourn/mmsorigins/mixin/EnchantedAppleWaterResistanceMixin
+    Renamed.
+
+  xyz/alycat/hwr/mixin/WaterFogModifierMixin
+    -> info/mudbourn/mmsorigins/mixin/client/WaterFogResistanceMixin
+    Renamed.
+
+Not taken: the owo-lib config, the Mod Menu entry, the conditional-mixin
+plugin and the bundled conditional-mixin jar.
+
+Saved hwr:water_resistance, hwr:water_resistance_potion and
+hwr:long_water_resistance_potion ids are read as their mms_origins equivalents
+by RegistryLegacyIdMixin through LegacyIds.

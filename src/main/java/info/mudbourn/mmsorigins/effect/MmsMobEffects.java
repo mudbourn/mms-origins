@@ -31,11 +31,13 @@ public final class MmsMobEffects {
 
     private static final int COLOR = 0x4E9331;
     private static final int WEBBED_COLOR = 0xE6E6E6;
+    private static final int WATER_RESISTANCE_COLOR = 0x5232AF;
     private static final double WEBBED_SLOW = -0.35;
     private static final Map<LivingEntity, Long> MARKS = new WeakHashMap<>();
 
     public static final Holder<MobEffect> CAUSTIC_SPORES = create();
     public static final Holder<MobEffect> WEBBED = createWebbed();
+    public static final Holder<MobEffect> WATER_RESISTANCE = createWaterResistance();
 
     private MmsMobEffects() {
     }
@@ -62,6 +64,13 @@ public final class MmsMobEffects {
             new MobEffectInstance(CAUSTIC_SPORES, EFFECT_DURATION, 0, false, true, true),
             null);
         MARKS.put(entity, entity.level().getGameTime() + MARK_TICKS);
+    }
+
+    private static Holder<MobEffect> createWaterResistance() {
+        return Registry.registerForHolder(
+            BuiltInRegistries.MOB_EFFECT,
+            Identifier.fromNamespaceAndPath(MmsOrigins.MOD_ID, "water_resistance"),
+            new WaterResistanceMobEffect(MobEffectCategory.BENEFICIAL, WATER_RESISTANCE_COLOR));
     }
 
     private static Holder<MobEffect> createWebbed() {

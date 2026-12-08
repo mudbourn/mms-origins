@@ -85,7 +85,7 @@ processResources {
 }
 
 jar {
-    from("LICENSE") {
+    from(["LICENSE", "COPYING"]) {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
 }

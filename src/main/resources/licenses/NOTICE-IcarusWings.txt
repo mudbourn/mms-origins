@@ -1,0 +1,65 @@
+Third-party wing assets from LocusAzzurro's Icarus Wings.
+
+Source: https://github.com/LocusAzzurro/IcarusWings
+Author: LocusAzzurro
+License: GNU General Public License v3.0 (see IcarusWings-GPL-3.0.txt)
+
+These files are copied from that project and remain licensed under the
+GPL-3.0. They are not covered by the MIT license that applies to the rest of
+mms-origins.
+
+In-world wing textures (mms_origins:textures/entity/icaruswings/<name>.png)
+from locusazzurro_icaruswings:textures/entity/equipment/wings/<source>.png:
+  feathered.png  <-  feather.png
+  golden.png  <-  golden_feather.png
+  colored.png  <-  colored_feather.png
+  paper.png  <-  paper.png
+  magic.png  <-  magic.png
+  flandre.png  <-  philosopher_stone.png
+  ikaros.png  <-  synapse_alpha.png
+  nymph.png  <-  synapse_beta.png
+  astraea.png  <-  synapse_delta.png
+  chaos.png  <-  synapse_epsilon.png
+  hiyori.png  <-  synapse_zeta.png
+  melan.png  <-  synapse_theta.png
+
+Spread gliding textures for the synapse wings
+(mms_origins:textures/entity/icaruswings/<name>_reversed.png) from
+locusazzurro_icaruswings:textures/entity/<source>_wings_reversed.png:
+  ikaros_reversed.png  <-  synapse_alpha_reversed.png
+  nymph_reversed.png  <-  synapse_beta_reversed.png
+  astraea_reversed.png  <-  synapse_delta_reversed.png
+  chaos_reversed.png  <-  synapse_epsilon_reversed.png
+  hiyori_reversed.png  <-  synapse_zeta_reversed.png
+  melan_reversed.png  <-  synapse_theta_reversed.png
+
+Menu icons (mms_origins:textures/item/icaruswings/<name>.png)
+from locusazzurro_icaruswings:textures/item/<source>.png:
+  feathered.png  <-  feather_wings.png
+  golden.png  <-  golden_feather_wings.png
+  colored.png  <-  colored_feather_wings.png
+  paper.png  <-  paper_wings.png
+  magic.png  <-  magic_wings.png
+  flandre.png  <-  flandre_magic_wings.png
+  ikaros.png  <-  ikaros_wings.png
+  nymph.png  <-  nymph_wings.png
+  astraea.png  <-  astraea_wings.png
+  chaos.png  <-  chaos_wings.png
+  hiyori.png  <-  hiyori_wings.png
+  melan.png  <-  melan_wings.png
+
+Changes: files were renamed and relocated into the mms_origins namespace.
+The image pixels are unmodified.
+
+Derived code, also under the GPL-3.0: the wing rendering in
+info.mudbourn.mmsorigins.client.wings (WingsFeatureRenderer, WingModels) is a
+port of Icarus Wings' WingsLayer and WingsModel, keyed to the avian origin's
+wing choice instead of a worn item. It renders on the vanilla elytra model,
+swapping a synapse wing to its spread texture and scaling it by its own
+expansion factor while gliding, as the original does.
+
+Character intellectual property, separate from the GPL-3.0 that covers the
+image files themselves:
+  Flandre (flandre) is Flandre Scarlet from the Touhou Project by Team
+  Shanghai Alice (ZUN). Ikaros, Nymph, Astraea, Chaos, Hiyori, and Melan are
+  characters from Heaven's Lost Property (Sora no Otoshimono) by Suu Minazuki.

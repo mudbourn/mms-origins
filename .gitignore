@@ -11,3 +11,4 @@ run/
 !docs/*.md
 
 .*/
+!src/main/resources/licenses/*.txt

@@ -6,6 +6,7 @@ import info.mudbourn.mmsorigins.compat.DummyActionOnHitBridge;
 import info.mudbourn.mmsorigins.compat.FishOfThievesFairyFishing;
 import info.mudbourn.mmsorigins.compat.HeavyNetheriteFrostResistance;
 import info.mudbourn.mmsorigins.effect.MmsMobEffects;
+import info.mudbourn.mmsorigins.effect.MmsPotions;
 import info.mudbourn.mmsorigins.entity.HenchmanLifecycle;
 import info.mudbourn.mmsorigins.entity.MmsEntities;
 import info.mudbourn.mmsorigins.fur.BodyFurAttachment;
@@ -31,6 +32,7 @@ public class MmsOrigins implements ModInitializer {
     @Override
     public void onInitialize() {
         MmsMobEffects.register();
+        MmsPotions.register();
         MmsPowerFactories.register();
         MmsEntities.register();
         HenchmanLifecycle.register();

@@ -18,6 +18,7 @@
     "CooldownAccelMixin",
     "CreativeTabDuplicateGuardMixin",
     "CropYieldMixin",
+    "EnchantedAppleWaterResistanceMixin",
     "EnchantmentEntityLevelMixin",
     "EnchantmentHelperMixin",
     "EnderianPearlLandingMixin",
@@ -63,6 +64,7 @@
     "PoisonMobEffectMixin",
     "PowerHolderMigrationMixin",
     "PreventItemUseFinishMixin",
+    "RegistryLegacyIdMixin",
     "ReplaceLootTablePowerGuardMixin",
     "RiderShieldMixin",
     "RiderSwingStrikeMixin",
@@ -77,6 +79,7 @@
     "VillagerBeastlyRefusalMixin",
     "VillagerCharmMixin",
     "VillagerSwindleMixin",
+    "WaterResistanceDodgeMixin",
     "WaterSkinBucketFillMixin",
     "WaterSkinCoolingMixin"
   ],

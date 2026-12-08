@@ -1,0 +1,6 @@
+The fairy butterfly wings (the two wing textures under
+assets/mms_origins/textures/entity/wings/, and the insectoid wing model and
+flap animation reimplemented in info.mudbourn.mmsorigins.client.wings) are
+ported from Fantastic Wings by Pau101 and Fuzs
+(https://github.com/Fuzss/fantastic-wings), used under the MIT license.
+See FantasticWings-MIT.txt (code) and FantasticWings-ASSETS.txt (assets).

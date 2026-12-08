@@ -1,6 +1,8 @@
 package info.mudbourn.mmsorigins;
 
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 
 import java.util.Set;
 
@@ -23,6 +25,8 @@ public final class LegacyIds {
     private static final String CLASSES = "origins-classes";
 
     private static final String ORIGINS = "origins";
+
+    private static final String WATER_RESISTANCE = "hwr";
 
     /** Base Origins origins that became {@code mms_origins} origins. */
     private static final Set<String> ORIGINS_ORIGINS = Set.of("human", "fishman");
@@ -93,5 +97,19 @@ public final class LegacyIds {
             || namespace.equals(CLASSES)
             || namespace.equals(ORIGINS) && ORIGINS_POWERS.contains(id.getPath());
         return legacy ? Identifier.fromNamespaceAndPath(CURRENT, id.getPath()) : id;
+    }
+
+    public static Identifier registryEntry(ResourceKey<?> registry, Identifier id) {
+        if (id == null || !id.getNamespace().equals(WATER_RESISTANCE)) {
+            return id;
+        }
+        boolean affected = registry.equals(Registries.MOB_EFFECT) || registry.equals(Registries.POTION);
+        return affected ? Identifier.fromNamespaceAndPath(CURRENT, id.getPath()) : id;
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static ResourceKey<?> registryEntry(ResourceKey<?> key) {
+        Identifier id = registryEntry(key.registryKey(), key.identifier());
+        return id == key.identifier() ? key : ResourceKey.create((ResourceKey) key.registryKey(), id);
     }
 }
