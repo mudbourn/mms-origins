@@ -27,6 +27,7 @@
 		"mms_origins:damage_from_potions",
 		"mms_origins:flame_particles",
 		"mms_origins:blazeborn_sounds",
-		"mms_origins:blazeborn_advancements"
+		"mms_origins:blazeborn_advancements",
+		"mms_origins:blazeborn_water_resistance"
 	]
 }

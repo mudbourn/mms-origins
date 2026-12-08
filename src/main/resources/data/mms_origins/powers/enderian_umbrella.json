@@ -1,0 +1,10 @@
+{
+	"type": "origins:action_on_callback",
+	"hidden": true,
+	"entity_action_chosen": {
+		"type": "origins:give",
+		"stack": {
+			"id": "mms_origins:umbrella"
+		}
+	}
+}

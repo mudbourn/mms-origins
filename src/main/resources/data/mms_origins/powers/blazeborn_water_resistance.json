@@ -1,0 +1,15 @@
+{
+	"type": "origins:action_on_callback",
+	"hidden": true,
+	"entity_action_chosen": {
+		"type": "origins:give",
+		"stack": {
+			"id": "minecraft:potion",
+			"components": {
+				"minecraft:potion_contents": {
+					"potion": "mms_origins:water_resistance"
+				}
+			}
+		}
+	}
+}
