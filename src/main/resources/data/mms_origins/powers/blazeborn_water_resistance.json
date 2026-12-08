@@ -7,7 +7,7 @@
 			"id": "minecraft:potion",
 			"components": {
 				"minecraft:potion_contents": {
-					"potion": "mms_origins:water_resistance"
+					"potion": "mms_origins:water_resistance_potion"
 				}
 			}
 		}
