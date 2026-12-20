@@ -6,11 +6,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
-/**
- * Registers the mod's own sound events so datapack {@code play_sound} actions can
- * resolve them. Apoli looks a sound up in the registry, so a resource-pack
- * {@code sounds.json} entry alone is not enough; the event must exist here too.
- */
 public final class MmsSounds {
 
     public static final SoundEvent FLANDRE_HURT = register("flandre.hurt");
@@ -32,6 +27,14 @@ public final class MmsSounds {
     public static final SoundEvent FLORAN_SUN_POWER_ON = register("floran.sun_power_on");
     public static final SoundEvent FLORAN_SUN_POWER_OFF = register("floran.sun_power_off");
     public static final SoundEvent FLORAN_NOON_CLOCK = register("floran.noon_clock");
+
+    public static final SoundEvent FLORAN_HENCHMAN_AMBIENT = register("floran_henchman.ambient");
+    public static final SoundEvent FLORAN_HENCHMAN_HURT = register("floran_henchman.hurt");
+    public static final SoundEvent FLORAN_HENCHMAN_DEATH = register("floran_henchman.death");
+    public static final SoundEvent FLORAN_HENCHMAN_ATTACK = register("floran_henchman.attack");
+    public static final SoundEvent FLORAN_HENCHMAN_FREEZE = register("floran_henchman.freeze");
+    public static final SoundEvent FLORAN_HENCHMAN_UNFREEZE = register("floran_henchman.unfreeze");
+    public static final SoundEvent FLORAN_HENCHMAN_SWAY = register("floran_henchman.sway");
 
     private MmsSounds() {
     }

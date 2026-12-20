@@ -3,6 +3,7 @@ package info.mudbourn.mmsorigins.entity;
 import info.mudbourn.mmsorigins.MmsOrigins;
 import info.mudbourn.mmsorigins.MmsOriginsPowers;
 import info.mudbourn.mmsorigins.power.condition.SunIntakeCondition;
+import info.mudbourn.mmsorigins.sound.MmsSounds;
 import io.github.apace100.apoli.component.PowerHolderComponent;
 import io.github.apace100.apoli.power.PowerType;
 import io.github.apace100.apoli.power.VariableIntPower;
@@ -293,10 +294,10 @@ public class FloranHenchman extends AbstractGolem {
             boolean canMove = this.checkCanMove();
             if (canMove != couldMove) {
                 if (canMove) {
-                    this.makeSound(SoundEvents.CREAKING_UNFREEZE);
+                    this.makeSound(MmsSounds.FLORAN_HENCHMAN_UNFREEZE);
                 } else {
                     this.stopInPlace();
-                    this.makeSound(SoundEvents.CREAKING_FREEZE);
+                    this.makeSound(MmsSounds.FLORAN_HENCHMAN_FREEZE);
                 }
                 this.entityData.set(CAN_MOVE, canMove);
             }
@@ -402,7 +403,7 @@ public class FloranHenchman extends AbstractGolem {
                 this.entityData.set(RUNNING, false);
                 this.runCooldown = RUN_COOLDOWN_TICKS;
                 if (pilot != null) {
-                    this.makeSound(SoundEvents.CREAKING_SWAY);
+                    this.makeSound(MmsSounds.FLORAN_HENCHMAN_SWAY);
                 }
             }
         } else if (wantsRun && this.runCooldown <= 0) {
@@ -700,7 +701,7 @@ public class FloranHenchman extends AbstractGolem {
     public void handleEntityEvent(byte event) {
         if (event == ATTACK_EVENT) {
             this.attackAnimationRemainingTicks = ATTACK_ANIMATION_TICKS;
-            this.makeSound(SoundEvents.CREAKING_ATTACK);
+            this.makeSound(MmsSounds.FLORAN_HENCHMAN_ATTACK);
         } else {
             super.handleEntityEvent(event);
         }
@@ -733,17 +734,17 @@ public class FloranHenchman extends AbstractGolem {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.CREAKING_AMBIENT;
+        return MmsSounds.FLORAN_HENCHMAN_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.CREAKING_SWAY;
+        return MmsSounds.FLORAN_HENCHMAN_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.CREAKING_DEATH;
+        return MmsSounds.FLORAN_HENCHMAN_DEATH;
     }
 
     @Override

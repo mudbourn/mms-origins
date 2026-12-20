@@ -1,15 +1,18 @@
 {
   "flandre.hurt": {
+    "subtitle": "subtitles.mms_origins.flandre.hurt",
     "sounds": [
       "mms_origins:flandre/damage00"
     ]
   },
   "flandre.death": {
+    "subtitle": "subtitles.mms_origins.flandre.death",
     "sounds": [
       "mms_origins:flandre/pldead00"
     ]
   },
   "beastfolk.hurt": {
+    "subtitle": "subtitles.mms_origins.beastfolk.hurt",
     "sounds": [
       "mms_origins:beastfolk/hurt1",
       "mms_origins:beastfolk/hurt2",
@@ -17,6 +20,7 @@
     ]
   },
   "beastfolk.death": {
+    "subtitle": "subtitles.mms_origins.beastfolk.death",
     "sounds": [
       {
         "name": "mms_origins:beastfolk/death1",
@@ -33,6 +37,7 @@
     ]
   },
   "beastfolk.collar_hurt": {
+    "subtitle": "subtitles.mms_origins.beastfolk.collar_hurt",
     "sounds": [
       "mms_origins:beastfolk/wolf_hurt1",
       "mms_origins:beastfolk/wolf_hurt2",
@@ -40,6 +45,7 @@
     ]
   },
   "beastfolk.collar_death": {
+    "subtitle": "subtitles.mms_origins.beastfolk.collar_death",
     "sounds": [
       {
         "name": "mms_origins:beastfolk/wolf_hurt2",
@@ -56,6 +62,7 @@
     ]
   },
   "beastfolk.fox_hurt": {
+    "subtitle": "subtitles.mms_origins.beastfolk.fox_hurt",
     "sounds": [
       "mms_origins:beastfolk/fox_hurt1",
       "mms_origins:beastfolk/fox_hurt2",
@@ -64,6 +71,7 @@
     ]
   },
   "beastfolk.fox_death": {
+    "subtitle": "subtitles.mms_origins.beastfolk.fox_death",
     "sounds": [
       {
         "name": "mms_origins:beastfolk/fox_death1",
@@ -84,6 +92,7 @@
     ]
   },
   "beastfolk.fox_collarless_hurt": {
+    "subtitle": "subtitles.mms_origins.beastfolk.fox_collarless_hurt",
     "sounds": [
       "mms_origins:beastfolk/fox_collarless_hurt1",
       "mms_origins:beastfolk/fox_collarless_hurt2",
@@ -93,6 +102,7 @@
     ]
   },
   "beastfolk.fox_collarless_death": {
+    "subtitle": "subtitles.mms_origins.beastfolk.fox_collarless_death",
     "sounds": [
       {
         "name": "mms_origins:beastfolk/fox_collarless_death1",
@@ -113,6 +123,7 @@
     ]
   },
   "floran.hurt": {
+    "subtitle": "subtitles.mms_origins.floran.hurt",
     "sounds": [
       "mms_origins:floran/hurt1",
       "mms_origins:floran/hurt2",
@@ -120,6 +131,7 @@
     ]
   },
   "floran.death": {
+    "subtitle": "subtitles.mms_origins.floran.death",
     "sounds": [
       "mms_origins:floran/death1",
       "mms_origins:floran/death2",
@@ -127,16 +139,19 @@
     ]
   },
   "floran.sun_power_on": {
+    "subtitle": "subtitles.mms_origins.floran.sun_power_on",
     "sounds": [
       "mms_origins:floran/sunpoweron"
     ]
   },
   "floran.sun_power_off": {
+    "subtitle": "subtitles.mms_origins.floran.sun_power_off",
     "sounds": [
       "mms_origins:floran/sunpoweroff"
     ]
   },
   "floran.noon_clock": {
+    "subtitle": "subtitles.mms_origins.floran.noon_clock",
     "sounds": [
       {
         "name": "minecraft:block.amethyst_block.resonate",
@@ -151,13 +166,78 @@
     ]
   },
   "beastfolk.wolf_lunge": {
+    "subtitle": "subtitles.mms_origins.beastfolk.wolf_lunge",
     "sounds": [
       "mms_origins:beastfolk/wolf_lunge"
     ]
   },
   "beastfolk.fox_lunge": {
+    "subtitle": "subtitles.mms_origins.beastfolk.fox_lunge",
     "sounds": [
       "mms_origins:beastfolk/fox_lunge"
+    ]
+  },
+  "floran_henchman.ambient": {
+    "subtitle": "subtitles.mms_origins.floran_henchman.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.creaking.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "floran_henchman.hurt": {
+    "subtitle": "subtitles.mms_origins.floran_henchman.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.creaking.sway",
+        "type": "event"
+      }
+    ]
+  },
+  "floran_henchman.death": {
+    "subtitle": "subtitles.mms_origins.floran_henchman.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.creaking.death",
+        "type": "event"
+      }
+    ]
+  },
+  "floran_henchman.attack": {
+    "subtitle": "subtitles.mms_origins.floran_henchman.attack",
+    "sounds": [
+      {
+        "name": "minecraft:entity.creaking.attack",
+        "type": "event"
+      }
+    ]
+  },
+  "floran_henchman.freeze": {
+    "subtitle": "subtitles.mms_origins.floran_henchman.freeze",
+    "sounds": [
+      {
+        "name": "minecraft:entity.creaking.freeze",
+        "type": "event"
+      }
+    ]
+  },
+  "floran_henchman.unfreeze": {
+    "subtitle": "subtitles.mms_origins.floran_henchman.unfreeze",
+    "sounds": [
+      {
+        "name": "minecraft:entity.creaking.unfreeze",
+        "type": "event"
+      }
+    ]
+  },
+  "floran_henchman.sway": {
+    "subtitle": "subtitles.mms_origins.floran_henchman.sway",
+    "sounds": [
+      {
+        "name": "minecraft:entity.creaking.sway",
+        "type": "event"
+      }
     ]
   }
 }
