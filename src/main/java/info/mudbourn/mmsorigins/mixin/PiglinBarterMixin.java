@@ -2,10 +2,12 @@ package info.mudbourn.mmsorigins.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import info.mudbourn.mmsorigins.MmsOriginsPowers;
+import info.mudbourn.mmsorigins.OriginAdvancements;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.monster.piglin.PiglinAi;
@@ -29,24 +31,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Kinsmen: a piglin pays out its finer stock to one of its own, and takes gold
- * blocks as readily as ingots.
- *
- * <p>Vanilla rolls {@code minecraft:gameplay/piglin_bartering} for every ingot
- * barter and never trades for a gold block at all. When a bartering piglin has a
- * Kinsmen player within reach, its ingot response is rolled from the mod's own
- * barter table, and a gold block it finishes admiring pays out three distinct
- * goods from that same table instead of being kept, the block being worth far
- * more than a single ingot. The vanilla table and the piglin's dealings with
- * everyone else are left untouched.
- *
- * <p>A piglin that finishes admiring gold with no player within reach, or with a
- * zombified player anywhere within 128 blocks, keeps the gold in hand instead of
- * paying out, so dropping currency and fleeing earns nothing and the sickness
- * spoils trade for all. This holds for every piglin, not just those with a
- * kinsman near.
- */
 @Mixin(value = PiglinAi.class, priority = 900)
 public class PiglinBarterMixin {
 
@@ -77,10 +61,12 @@ public class PiglinBarterMixin {
         if (player == null || !MmsOriginsPowers.KINSMEN.isActive(player)) {
             return original;
         }
+
+        if (player instanceof ServerPlayer kin) OriginAdvancements.PIGLIN_KIN_BARTER.grant(kin);
+
         return mmsOrigins$rollKinBarter(serverLevel, piglin);
     }
 
-    // A zombified player anywhere near sours the piglin on trade; it keeps the gold instead of paying out.
     @Unique
     private static boolean mmsOrigins$zombifiedNear(Level level, Piglin piglin) {
         double wardSq = MMS_ZOMBIE_WARD_RANGE * MMS_ZOMBIE_WARD_RANGE;
@@ -101,7 +87,6 @@ public class PiglinBarterMixin {
         if (!offhand.is(Items.GOLD_INGOT) && !offhand.is(Items.GOLD_BLOCK)) {
             return;
         }
-        // No one is left to trade with, or a zombified player has spoiled the mood; keep the gold rather than paying out.
         if (level.getNearestPlayer(piglin, MMS_KIN_RANGE) == null || mmsOrigins$zombifiedNear(level, piglin)) {
             ci.cancel();
         }
@@ -120,7 +105,6 @@ public class PiglinBarterMixin {
         if (player == null || !MmsOriginsPowers.KINSMEN.isActive(player)) {
             return;
         }
-        // The keep-gold guard already holds the block when a zombified player is near; do not pay over it.
         if (mmsOrigins$zombifiedNear(level, piglin)) {
             return;
         }
@@ -128,6 +112,9 @@ public class PiglinBarterMixin {
         for (ItemStack loot : mmsOrigins$rollDistinctKinBarter(level, piglin, MMS_BLOCK_DROP_COUNT)) {
             piglin.spawnAtLocation(level, loot);
         }
+
+        if (player instanceof ServerPlayer kin) OriginAdvancements.PIGLIN_KIN_BARTER.grant(kin);
+
         ci.cancel();
     }
 
@@ -140,7 +127,6 @@ public class PiglinBarterMixin {
         return table.getRandomItems(params);
     }
 
-    // Rolls the barter table repeatedly, keeping only fresh item types, so a gold block pays out distinct goods.
     @Unique
     private static List<ItemStack> mmsOrigins$rollDistinctKinBarter(ServerLevel level, Piglin piglin, int wanted) {
         List<ItemStack> picks = new ArrayList<>();

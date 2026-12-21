@@ -18,7 +18,8 @@
     "mms_origins:nature_reclaim",
     "mms_origins:leaf_form",
     "mms_origins:natural_pilot",
-    "mms_origins:floran_sounds"
+    "mms_origins:floran_sounds",
+    "mms_origins:floran_advancements"
   ],
   "icon": {
     "item": "minecraft:oak_sapling"

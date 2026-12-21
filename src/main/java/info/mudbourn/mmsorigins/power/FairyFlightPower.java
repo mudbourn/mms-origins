@@ -1,5 +1,7 @@
 package info.mudbourn.mmsorigins.power;
 
+import net.minecraft.server.level.ServerPlayer;
+import info.mudbourn.mmsorigins.OriginAdvancements;
 import info.mudbourn.mmsorigins.MmsOriginsPowers;
 import io.github.apace100.apoli.power.Power;
 import io.github.apace100.apoli.power.PowerType;
@@ -11,16 +13,6 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.entity.player.Abilities;
 import net.minecraft.world.entity.player.Player;
 
-/**
- * Grants creative-style flight to a fed player and takes it away once they grow
- * too hungry. Reproduces the flight of Fantastic Wings' insectoid wings, which
- * this project cannot depend on. The server only grants and revokes
- * {@code mayfly}; vanilla's own double-tap-jump handling toggles {@code flying}
- * from there, the holder's client sets the flying speed from
- * {@link SurgingFlight}, and flying slowly drains hunger so the ability costs
- * food rather than nothing. It ticks while inactive so Anxious Heart can strip
- * flight in the air.
- */
 public final class FairyFlightPower extends Power implements SurgingFlight {
 
     private static final int REQUIRED_FOOD_LEVEL = 6;
@@ -30,9 +22,12 @@ public final class FairyFlightPower extends Power implements SurgingFlight {
     private static final float FAINT_FLYING_SPEED = 0.025F;
     private static final float HOMELAND_SPEED_MULTIPLIER = 1.5F;
 
-    // The fairy homeland groves, where flight quickens.
     private static final TagKey<Biome> HOMELAND_BIOMES =
         TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("mms_origins", "fairy_homeland"));
+
+    private static final int TOP_SPEED_TICKS = FIRST_RAMP_TICKS + HOLD_TICKS + SECOND_RAMP_TICKS;
+
+    private int surgeTicks;
 
     public FairyFlightPower(PowerType<?> type, LivingEntity entity) {
         super(type, entity);
@@ -63,6 +58,8 @@ public final class FairyFlightPower extends Power implements SurgingFlight {
             if (abilities.flying) {
                 player.getFoodData().addExhaustion(EXHAUSTION_PER_FLYING_TICK);
             }
+
+            trackSurge(player);
         } else {
             revoke(player);
         }
@@ -88,6 +85,14 @@ public final class FairyFlightPower extends Power implements SurgingFlight {
     public float cruiseSpeed(LivingEntity entity) {
         float speed = entity.getHealth() <= FAINT_HEALTH_THRESHOLD ? FAINT_FLYING_SPEED : NORMAL_FLYING_SPEED;
         return inHomeland(entity) ? speed * HOMELAND_SPEED_MULTIPLIER : speed;
+    }
+
+    private void trackSurge(Player player) {
+        this.surgeTicks = player.getAbilities().flying && surging(player) ? this.surgeTicks + 1 : 0;
+
+        if (this.surgeTicks == TOP_SPEED_TICKS && player instanceof ServerPlayer flier) {
+            OriginAdvancements.FAIRY_TOP_SPEED.grant(flier);
+        }
     }
 
     private void tickMob(FlyingMob mob) {

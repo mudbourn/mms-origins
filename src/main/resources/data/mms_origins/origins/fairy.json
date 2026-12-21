@@ -12,7 +12,8 @@
     "mms_origins:fairy_flight",
     "mms_origins:skyris_homeland",
     "mms_origins:anxious_heart",
-    "mms_origins:fairy_sounds"
+    "mms_origins:fairy_sounds",
+    "mms_origins:fairy_advancements"
   ],
   "icon": {
     "item": "minecraft:pink_petals"

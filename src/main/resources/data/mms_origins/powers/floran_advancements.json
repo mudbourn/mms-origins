@@ -1,0 +1,39 @@
+{
+  "type": "origins:multiple",
+  "hidden": true,
+  "root": {
+    "type": "origins:action_on_callback",
+    "entity_action_added": {
+      "type": "origins:grant_advancement",
+      "advancement": "mms_gameplay:origin/floran/root"
+    }
+  },
+  "full_sun": {
+    "type": "origins:action_over_time",
+    "interval": 20,
+    "rising_action": {
+      "type": "origins:grant_advancement",
+      "advancement": "mms_gameplay:origin/floran/full_sun"
+    },
+    "condition": {
+      "type": "origins:resource",
+      "resource": "mms_origins:sun_power",
+      "comparison": ">=",
+      "compare_to": 84
+    }
+  },
+  "leaf_form": {
+    "type": "origins:action_over_time",
+    "interval": 5,
+    "rising_action": {
+      "type": "origins:grant_advancement",
+      "advancement": "mms_gameplay:origin/floran/leaf_form"
+    },
+    "condition": {
+      "type": "origins:resource",
+      "resource": "mms_origins:leaf_form_morph",
+      "comparison": ">=",
+      "compare_to": 10
+    }
+  }
+}

@@ -1,23 +1,16 @@
 package info.mudbourn.mmsorigins;
 
+import net.minecraft.server.level.ServerPlayer;
 import io.github.apace100.calio.data.SerializableData;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 
-/**
- * Fairy's Blessing: other players near fairies find their nurturing powers
- * strengthened. Each nearby fairy adds a share of the boost, which is full once
- * {@link #FAIRIES_FOR_FULL_BLESSING} of them are near. Read by the growth,
- * harvest and diet powers that fairies boost.
- */
 public final class FairyBlessing {
 
     private static final double RADIUS = 12.0;
 
-    /** How many nearby fairies give the full blessing. */
     public static final int FAIRIES_FOR_FULL_BLESSING = 3;
 
-    /** The blessing's strength, from 0 with no fairy near to 1 at full stack. */
     public static float strength(Entity entity) {
         double radiusSqr = RADIUS * RADIUS;
         int fairies = 0;
@@ -32,11 +25,23 @@ public final class FairyBlessing {
         return Math.min(1.0F, fairies / (float) FAIRIES_FOR_FULL_BLESSING);
     }
 
-    /** Passes with a chance equal to the blessing's strength, usable as an entity condition. */
     public static boolean condition(SerializableData.Instance data, Entity entity) {
-        return entity.getRandom().nextFloat() < strength(entity);
+        if (entity.getRandom().nextFloat() >= strength(entity)) return false;
+
+        creditFairies(entity);
+
+        return true;
     }
 
-    private FairyBlessing() {
+    private static void creditFairies(Entity blessed) {
+        for (Player player : blessed.level().players()) {
+            if (player == blessed || player.distanceToSqr(blessed) > RADIUS * RADIUS) continue;
+
+            if (player instanceof ServerPlayer fairy && MmsOriginsPowers.FAIRY_BLESSING.isActive(fairy)) {
+                OriginAdvancements.FAIRY_BLESSING.grant(fairy);
+            }
+        }
     }
+
+    private FairyBlessing() {}
 }

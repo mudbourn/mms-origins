@@ -1,10 +1,12 @@
 package info.mudbourn.mmsorigins.mixin;
 
 import info.mudbourn.mmsorigins.MmsOriginsPowers;
+import info.mudbourn.mmsorigins.OriginAdvancements;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -23,24 +25,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * Arms Dealing: piglin brutes learn to barter, which vanilla never lets them do.
- *
- * <p>A brute normally ignores gold entirely. When an arms-dealing piglin drops a
- * gold ingot or block nearby, the brute walks over to the nearest such piece and,
- * once within two blocks, takes it into its off hand and admires it for a spell,
- * the way a common piglin would, before paying out from its bastion-gear table.
- * An ingot pays half the time and a block a little more often, so a block is a
- * touch better as well as being worth more, without leaving ingots pointless.
- * Anything that is not a gold ingot or block is ignored. A zombified player within
- * 128 blocks freezes the brute's dealing entirely, so none may trade while the
- * sickness is in the air.
- *
- * <p>The admire timer does not survive a save, but the held gold does, so a brute
- * reloaded mid-admire would hold its gold forever with no timer left to finish it.
- * A brute found holding gold with no timer resumes the admire, which lets the
- * barter finish instead of leaving it staring at the piece.
- */
 @Mixin(PiglinBrute.class)
 public class PiglinBruteBarterMixin {
 
@@ -82,7 +66,6 @@ public class PiglinBruteBarterMixin {
     @Inject(method = "customServerAiStep", at = @At("TAIL"))
     private void mmsOrigins$barterForGear(ServerLevel level, CallbackInfo ci) {
         PiglinBrute brute = (PiglinBrute) (Object) this;
-        // A zombified player within sight freezes all dealing: no pickup, and no admire pays out until they leave.
         if (mmsOrigins$zombifiedNear(level, brute)) {
             return;
         }
@@ -107,7 +90,6 @@ public class PiglinBruteBarterMixin {
         if (target == null) {
             return;
         }
-        // Walk up to the gold first; a brute only takes it once it is close enough to reach down for it.
         if (brute.distanceToSqr(target) > MMS_PICKUP_RANGE * MMS_PICKUP_RANGE) {
             brute.getNavigation().moveTo(target, MMS_WALK_SPEED);
             return;
@@ -126,7 +108,6 @@ public class PiglinBruteBarterMixin {
         this.mmsOrigins$admireTicks = MMS_ADMIRE_TICKS;
     }
 
-    // The closest gold ingot or block an arms dealer has dropped in reach, or null when none is on offer.
     @Unique
     private static ItemEntity mmsOrigins$nearestGold(ServerLevel level, PiglinBrute brute) {
         AABB reach = brute.getBoundingBox().inflate(MMS_DETECT_RANGE);
@@ -179,6 +160,12 @@ public class PiglinBruteBarterMixin {
             .create(LootContextParamSets.PIGLIN_BARTER);
         for (ItemStack loot : table.getRandomItems(params)) {
             brute.spawnAtLocation(level, loot);
+        }
+
+        Player dealer = level.getNearestPlayer(brute, MMS_DETECT_RANGE);
+
+        if (dealer instanceof ServerPlayer trader && MmsOriginsPowers.ARMS_DEALING.isActive(trader)) {
+            OriginAdvancements.PIGLIN_BRUTE_BARTER.grant(trader);
         }
     }
 }

@@ -1,0 +1,39 @@
+{
+  "type": "origins:multiple",
+  "hidden": true,
+  "root": {
+    "type": "origins:action_on_callback",
+    "entity_action_added": {
+      "type": "origins:grant_advancement",
+      "advancement": "mms_gameplay:origin/piglin/root"
+    }
+  },
+  "zombified": {
+    "type": "origins:action_over_time",
+    "interval": 20,
+    "rising_action": {
+      "type": "origins:grant_advancement",
+      "advancement": "mms_gameplay:origin/piglin/zombified"
+    },
+    "condition": {
+      "type": "origins:resource",
+      "resource": "mms_origins:zombie_meter",
+      "comparison": ">=",
+      "compare_to": 600
+    }
+  },
+  "golden_fury": {
+    "type": "origins:action_over_time",
+    "interval": 20,
+    "rising_action": {
+      "type": "origins:grant_advancement",
+      "advancement": "mms_gameplay:origin/piglin/golden_fury"
+    },
+    "condition": {
+      "type": "origins:command",
+      "command": "execute if items entity @s armor.* #mms_origins:golden_armor",
+      "comparison": ">=",
+      "compare_to": 4
+    }
+  }
+}

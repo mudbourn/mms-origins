@@ -1,5 +1,6 @@
 package info.mudbourn.mmsorigins.power;
 
+import info.mudbourn.mmsorigins.OriginAdvancements;
 import io.github.apace100.apoli.component.PowerHolderComponent;
 import io.github.apace100.apoli.power.Active;
 import io.github.apace100.apoli.power.Power;
@@ -25,22 +26,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-/**
- * A slow nature spell cast on a held item. The floran holds the primary key
- * with a crafted item in their off hand, or sneaks with an empty off hand to
- * offer the main-hand item instead, which is the only way to offer a two-handed
- * weapon; a charging note sounds after the first second, and once the full
- * channel elapses the item is unmade into its parts.
- *
- * <p>The floran's strength follows a tide of day and night. A cast costs a share
- * of the full sun reserve that falls from {@code dawn_cost} at sunrise and sunset
- * to {@code noon_cost} at noon, never below {@code shaded_cost} away from open sky
- * so the hour alone grants nothing underground, and each cast is followed by a hard cooldown. The
- * reserve the floran can hold shrinks toward {@code night_capacity} of its maximum
- * as the sun sets and swells back as it rises, spilling any sun above it. The power
- * also warns the floran once a day as noon approaches. The reclaim itself is in
- * {@link NatureReclaim}.
- */
 public final class NatureReclaimPower extends Power implements Active {
 
     private static final int HOLD_GRACE_TICKS = 3;
@@ -189,7 +174,6 @@ public final class NatureReclaimPower extends Power implements Active {
         }
     }
 
-    /** The stack offered for unmaking: the off hand, or the main hand while sneaking with an empty off hand. */
     private static ItemStack subject(Player player) {
         ItemStack offhand = player.getOffhandItem();
         if (!offhand.isEmpty() || !player.isShiftKeyDown()) {
@@ -263,6 +247,9 @@ public final class NatureReclaimPower extends Power implements Active {
         switch (result) {
             case SUCCESS -> {
                 spend(player, sun, sunCost);
+
+                if (player instanceof ServerPlayer caster) OriginAdvancements.FLORAN_RECLAIM.grant(caster);
+
                 lastCast = level.getGameTime();
                 if (finishSound != null) {
                     level.playSound(
@@ -288,7 +275,6 @@ public final class NatureReclaimPower extends Power implements Active {
         return Math.max(0.0, 1.0 - Math.abs(time - NOON) / HALF_DAY);
     }
 
-    /** The share of the full reserve one cast costs, sliding from dawn to noon and back, floored when shaded. */
     private double costShare(Player player, double daylight) {
         double share = dawnCost + (noonCost - dawnCost) * daylight;
         if (player.level().canSeeSky(player.blockPosition().above())) {
@@ -297,7 +283,6 @@ public final class NatureReclaimPower extends Power implements Active {
         return Math.max(share, shadedCost);
     }
 
-    /** Spills any sun above the reserve the hour allows, which ebbs at dusk and swells at dawn. */
     private void ebbReserve(Player player, ServerLevel level) {
         VariableIntPower sun = resource(player, sunResource);
         if (sun == null) {

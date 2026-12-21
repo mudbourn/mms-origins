@@ -17,7 +17,8 @@
     "mms_origins:zombified",
     "mms_origins:quarantine_exile",
     "mms_origins:beastly",
-    "mms_origins:piglin_sounds"
+    "mms_origins:piglin_sounds",
+    "mms_origins:piglin_advancements"
   ],
   "icon": {
     "item": "minecraft:gold_ingot"

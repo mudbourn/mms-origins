@@ -1,5 +1,6 @@
 package info.mudbourn.mmsorigins.power.action;
 
+import info.mudbourn.mmsorigins.OriginAdvancements;
 import info.mudbourn.mmsorigins.entity.FloranHenchman;
 import info.mudbourn.mmsorigins.entity.MmsEntities;
 import info.mudbourn.mmsorigins.power.condition.SunIntakeCondition;
@@ -26,18 +27,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 
-/**
- * Summons a single Grovekeeper once the caster has held the key for
- * {@code charge_ticks}, letting them ration their pack one summon at a time.
- *
- * <p>The power fires this every tick while its continuous key is held. A gap of
- * more than a few ticks means the key was let go, which restarts the charge, and a
- * finished summon waits for the key to be released before charging again. The
- * evoker's summoning chant plays as the charge begins and is cut off if the
- * key is let go before the summon. Each summon fills one empty
- * slot up to the cap and spends {@link FloranHenchman#CHARGE_COST} sun power,
- * which the Grovekeeper refunds when it leaves.
- */
 public final class SummonHenchmenAction {
 
     private static final double SEARCH_RADIUS = 96.0;
@@ -130,6 +119,9 @@ public final class SummonHenchmenAction {
 
     private static void summon(SerializableData.Instance data, LivingEntity owner, ServerLevel level) {
         raise(owner, level);
+
+        if (owner instanceof ServerPlayer keeper) OriginAdvancements.FLORAN_GROVEKEEPER.grant(keeper);
+
         VariableIntPower charge = FloranHenchman.chargeOf(owner, data.<PowerType<?>>get("resource"));
         if (charge != null) {
             charge.setValue(charge.getValue() - FloranHenchman.CHARGE_COST);
@@ -137,19 +129,16 @@ public final class SummonHenchmenAction {
         }
     }
 
-    /** The Grovekeepers the owner has raised that are still standing nearby. */
     public static List<FloranHenchman> active(LivingEntity owner, ServerLevel level) {
         AABB search = owner.getBoundingBox().inflate(SEARCH_RADIUS);
         return level.getEntities(MmsEntities.FLORAN_HENCHMAN, search, henchman -> owner.equals(henchman.getOwner()));
     }
 
-    /** Whether the owner has an empty slot for another Grovekeeper, by the power's default caps. */
     public static boolean roomFor(LivingEntity owner, ServerLevel level) {
         int cap = SunIntakeCondition.maelsBlessing(owner) ? MAELS_BLESSING_MAX_ACTIVE : MAX_ACTIVE;
         return active(owner, level).size() < cap;
     }
 
-    /** Raises one Grovekeeper beside the owner, empowered under Mael's Blessing, without spending sun power. */
     public static FloranHenchman raise(LivingEntity owner, ServerLevel level) {
         RandomSource random = owner.getRandom();
         double angle = random.nextDouble() * Math.PI * 2.0;
