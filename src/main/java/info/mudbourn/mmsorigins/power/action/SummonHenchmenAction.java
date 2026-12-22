@@ -4,6 +4,7 @@ import info.mudbourn.mmsorigins.OriginAdvancements;
 import info.mudbourn.mmsorigins.entity.FloranHenchman;
 import info.mudbourn.mmsorigins.entity.MmsEntities;
 import info.mudbourn.mmsorigins.power.condition.SunIntakeCondition;
+import info.mudbourn.mmsorigins.sound.MmsSounds;
 import io.github.apace100.apoli.component.PowerHolderComponent;
 import io.github.apace100.apoli.data.ApoliDataTypes;
 import io.github.apace100.apoli.power.PowerType;
@@ -20,7 +21,6 @@ import net.minecraft.network.protocol.game.ClientboundStopSoundPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -68,7 +68,7 @@ public final class SummonHenchmenAction {
             level.playSound(
                 null,
                 owner,
-                SoundEvents.EVOKER_PREPARE_SUMMON,
+                MmsSounds.FLORAN_CALL_HENCHMEN,
                 SoundSource.PLAYERS,
                 1.0f,
                 1.0f);
@@ -99,7 +99,7 @@ public final class SummonHenchmenAction {
 
     private static void stopChargeSound(ServerPlayer owner) {
         ClientboundStopSoundPacket packet = new ClientboundStopSoundPacket(
-            SoundEvents.EVOKER_PREPARE_SUMMON.location(),
+            MmsSounds.FLORAN_CALL_HENCHMEN.location(),
             SoundSource.PLAYERS);
         for (ServerPlayer listener : owner.level().players()) {
             if (listener.distanceToSqr(owner) < HEARING_RANGE * HEARING_RANGE) {
@@ -154,7 +154,7 @@ public final class SummonHenchmenAction {
         henchman.level().playSound(
             null,
             henchman,
-            SoundEvents.CREAKING_SPAWN,
+            MmsSounds.FLORAN_HENCHMAN_SPAWN,
             henchman.getSoundSource(),
             1.0f,
             1.0f);

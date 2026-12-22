@@ -87,7 +87,7 @@
 				},
 				{
 					"type": "origins:play_sound",
-					"sound": "minecraft:entity.zombie.break_wooden_door",
+					"sound": "mms_origins:shulk.shell_crack",
 					"category": "players",
 					"volume": 0.5,
 					"pitch": 1.5
@@ -138,7 +138,7 @@
 		"type": "origins:action_over_time",
 		"rising_action": {
 			"type": "origins:play_sound",
-			"sound": "minecraft:entity.shulker.open"
+			"sound": "mms_origins:shulk.shell_grow"
 		},
 		"interval": 1,
 		"condition": {

@@ -412,7 +412,7 @@
 							},
 							{
 								"type": "origins:play_sound",
-								"sound": "minecraft:entity.phantom.flap",
+								"sound": "mms_origins:avian.flap",
 								"volume": 1,
 								"pitch": 2,
 								"category": "players"
@@ -468,7 +468,7 @@
 							},
 							{
 								"type": "origins:execute_command",
-								"command": "playsound minecraft:entity.phantom.flap player @a ~ ~ ~ 1 2"
+								"command": "playsound mms_origins:avian.flap player @a ~ ~ ~ 1 2"
 							},
 							{
 								"type": "origins:change_resource",
@@ -711,7 +711,7 @@
 							},
 							{
 								"type": "origins:play_sound",
-								"sound": "minecraft:entity.phantom.flap",
+								"sound": "mms_origins:avian.flap",
 								"volume": 0.6,
 								"pitch": 1.4
 							},

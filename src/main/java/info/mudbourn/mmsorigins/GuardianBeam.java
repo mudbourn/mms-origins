@@ -2,6 +2,7 @@ package info.mudbourn.mmsorigins;
 
 import info.mudbourn.mmsorigins.network.GuardianBeamPayload;
 import info.mudbourn.mmsorigins.power.action.ShulkerBulletAction;
+import info.mudbourn.mmsorigins.sound.MmsSounds;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -21,7 +22,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -89,7 +89,7 @@ public final class GuardianBeam {
             level.playSound(
                 null,
                 caster,
-                SoundEvents.GUARDIAN_ATTACK,
+                MmsSounds.FISHMAN_BEAM,
                 SoundSource.PLAYERS,
                 1.0F,
                 1.0F);
@@ -163,7 +163,7 @@ public final class GuardianBeam {
         level.playSound(
             null,
             victim,
-            SoundEvents.GUARDIAN_HURT,
+            MmsSounds.FISHMAN_BEAM_CHAIN,
             SoundSource.PLAYERS,
             0.6F,
             1.4F);

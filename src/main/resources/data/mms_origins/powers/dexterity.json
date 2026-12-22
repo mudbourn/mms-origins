@@ -330,7 +330,7 @@
 				},
 				{
 					"type": "origins:play_sound",
-					"sound": "minecraft:entity.goat.long_jump",
+					"sound": "mms_origins:beastfolk.leap",
 					"category": "players",
 					"volume": 0.5,
 					"pitch": 1.5

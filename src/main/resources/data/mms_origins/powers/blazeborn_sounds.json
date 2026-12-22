@@ -12,11 +12,11 @@
 			},
 			"if_action": {
 				"type": "origins:play_sound",
-				"sound": "minecraft:entity.blaze.hurt"
+				"sound": "mms_origins:blazeborn.hurt"
 			},
 			"else_action": {
 				"type": "origins:play_sound",
-				"sound": "minecraft:entity.blaze.death"
+				"sound": "mms_origins:blazeborn.death"
 			}
 		},
 		"cooldown": 1

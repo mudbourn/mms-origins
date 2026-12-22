@@ -20,11 +20,11 @@
         },
         "if_action": {
           "type": "origins:play_sound",
-          "sound": "minecraft:entity.zombified_piglin.hurt"
+          "sound": "mms_origins:piglin.zombified_hurt"
         },
         "else_action": {
           "type": "origins:play_sound",
-          "sound": "minecraft:entity.zombified_piglin.death"
+          "sound": "mms_origins:piglin.zombified_death"
         }
       },
       "else_action": {
@@ -36,11 +36,11 @@
         },
         "if_action": {
           "type": "origins:play_sound",
-          "sound": "minecraft:entity.piglin.hurt"
+          "sound": "mms_origins:piglin.hurt"
         },
         "else_action": {
           "type": "origins:play_sound",
-          "sound": "minecraft:entity.piglin.death"
+          "sound": "mms_origins:piglin.death"
         }
       }
     },

@@ -65,7 +65,7 @@
 		"interval": 200,
 		"entity_action": {
 			"type": "origins:play_sound",
-			"sound": "minecraft:entity.cat.purr",
+			"sound": "mms_origins:beastfolk.purr",
 			"category": "players",
 			"volume": 0.25
 		},

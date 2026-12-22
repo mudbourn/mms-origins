@@ -59,7 +59,7 @@
 				},
 				{
 					"type": "origins:play_sound",
-					"sound": "minecraft:entity.phantom.ambient",
+					"sound": "mms_origins:phantom.shift_form",
 					"volume": 1.0,
 					"pitch": 0.9
 				}
@@ -77,7 +77,7 @@
 				},
 				{
 					"type": "origins:play_sound",
-					"sound": "minecraft:entity.phantom.ambient",
+					"sound": "mms_origins:phantom.shift_form",
 					"volume": 1.0,
 					"pitch": 0.9
 				}
@@ -140,7 +140,7 @@
 					},
 					"if_action": {
 						"type": "origins:play_sound",
-						"sound": "minecraft:entity.phantom.ambient",
+						"sound": "mms_origins:phantom.shift_form",
 						"volume": 1.0,
 						"pitch": 1.2
 					}

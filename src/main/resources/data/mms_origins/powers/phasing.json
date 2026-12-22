@@ -147,7 +147,7 @@
 				},
 				{
 					"type": "origins:play_sound",
-					"sound": "minecraft:entity.phantom.ambient",
+					"sound": "mms_origins:phantom.phase",
 					"volume": 1.0,
 					"pitch": 0.6
 				}

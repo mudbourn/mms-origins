@@ -11,7 +11,7 @@
       },
       {
         "type": "origins:play_sound",
-        "sound": "minecraft:entity.chicken.egg"
+        "sound": "mms_origins:avian.lay_egg"
       }
     ]
   }

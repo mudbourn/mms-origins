@@ -12,11 +12,11 @@
       },
       "if_action": {
         "type": "origins:play_sound",
-        "sound": "minecraft:entity.slime.hurt"
+        "sound": "mms_origins:truffle.hurt"
       },
       "else_action": {
         "type": "origins:play_sound",
-        "sound": "minecraft:entity.slime.death"
+        "sound": "mms_origins:truffle.death"
       }
     },
     "cooldown": 1

@@ -19,7 +19,7 @@
     },
     "consume_sound": "minecraft:block.fire.extinguish",
     "consume_sound_times": 3,
-    "finish_sound": "minecraft:entity.blaze.shoot",
+    "finish_sound": "mms_origins:blazeborn.eat_magma",
     "nutrition": 4,
     "saturation": 0.4,
     "eat_seconds": 1.6,

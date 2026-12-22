@@ -94,7 +94,7 @@
 				},
 				{
 					"type": "origins:execute_command",
-					"command": "playsound entity.phantom.ambient player @a ~ ~ ~ 2 0.5"
+					"command": "playsound mms_origins:phantom.wail player @a ~ ~ ~ 2 0.5"
 				},
 				{
 					"type": "origins:execute_command",

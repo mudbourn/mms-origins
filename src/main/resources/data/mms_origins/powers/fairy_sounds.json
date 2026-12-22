@@ -35,11 +35,11 @@
         },
         "if_action": {
           "type": "origins:play_sound",
-          "sound": "minecraft:entity.vex.hurt"
+          "sound": "mms_origins:fairy.hurt"
         },
         "else_action": {
           "type": "origins:play_sound",
-          "sound": "minecraft:entity.vex.death"
+          "sound": "mms_origins:fairy.death"
         }
       }
     },

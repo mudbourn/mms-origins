@@ -12,11 +12,11 @@
 			},
 			"if_action": {
 				"type": "origins:play_sound",
-				"sound": "minecraft:entity.enderman.hurt"
+				"sound": "mms_origins:enderian.hurt"
 			},
 			"else_action": {
 				"type": "origins:play_sound",
-				"sound": "minecraft:entity.enderman.death"
+				"sound": "mms_origins:enderian.death"
 			}
 		},
 		"cooldown": 1

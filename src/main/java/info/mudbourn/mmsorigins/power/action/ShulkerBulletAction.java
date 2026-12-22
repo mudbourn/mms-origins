@@ -1,5 +1,6 @@
 package info.mudbourn.mmsorigins.power.action;
 
+import info.mudbourn.mmsorigins.sound.MmsSounds;
 import io.github.apace100.apoli.data.ApoliDataTypes;
 import io.github.apace100.calio.data.SerializableData;
 import io.github.apace100.calio.data.SerializableDataTypes;
@@ -7,7 +8,6 @@ import java.util.Comparator;
 import java.util.function.Consumer;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -51,7 +51,7 @@ public final class ShulkerBulletAction {
         level.playSound(
             null,
             caster,
-            SoundEvents.SHULKER_SHOOT,
+            MmsSounds.SHULK_SHOOT,
             SoundSource.PLAYERS,
             1.0F,
             1.0F);

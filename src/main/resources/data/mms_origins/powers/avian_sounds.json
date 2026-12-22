@@ -12,11 +12,11 @@
 			},
 			"if_action": {
 				"type": "origins:play_sound",
-				"sound": "minecraft:entity.parrot.hurt"
+				"sound": "mms_origins:avian.hurt"
 			},
 			"else_action": {
 				"type": "origins:play_sound",
-				"sound": "minecraft:entity.parrot.death"
+				"sound": "mms_origins:avian.death"
 			}
 		},
 		"cooldown": 1

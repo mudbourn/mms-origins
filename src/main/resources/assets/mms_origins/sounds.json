@@ -239,5 +239,383 @@
         "type": "event"
       }
     ]
+  },
+  "arachnid.hurt": {
+    "subtitle": "subtitles.mms_origins.arachnid.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "arachnid.death": {
+    "subtitle": "subtitles.mms_origins.arachnid.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.death",
+        "type": "event"
+      }
+    ]
+  },
+  "avian.hurt": {
+    "subtitle": "subtitles.mms_origins.avian.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "avian.death": {
+    "subtitle": "subtitles.mms_origins.avian.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.death",
+        "type": "event"
+      }
+    ]
+  },
+  "avian.flap": {
+    "subtitle": "subtitles.mms_origins.avian.flap",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.flap",
+        "type": "event"
+      }
+    ]
+  },
+  "avian.lay_egg": {
+    "subtitle": "subtitles.mms_origins.avian.lay_egg",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.egg",
+        "type": "event"
+      }
+    ]
+  },
+  "beastfolk.leap": {
+    "subtitle": "subtitles.mms_origins.beastfolk.leap",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.long_jump",
+        "type": "event"
+      }
+    ]
+  },
+  "beastfolk.purr": {
+    "subtitle": "subtitles.mms_origins.beastfolk.purr",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cat.purr",
+        "type": "event"
+      }
+    ]
+  },
+  "blazeborn.hurt": {
+    "subtitle": "subtitles.mms_origins.blazeborn.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "blazeborn.death": {
+    "subtitle": "subtitles.mms_origins.blazeborn.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.death",
+        "type": "event"
+      }
+    ]
+  },
+  "enderian.hurt": {
+    "subtitle": "subtitles.mms_origins.enderian.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "enderian.death": {
+    "subtitle": "subtitles.mms_origins.enderian.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.death",
+        "type": "event"
+      }
+    ]
+  },
+  "fairy.hurt": {
+    "subtitle": "subtitles.mms_origins.fairy.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.vex.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "fairy.death": {
+    "subtitle": "subtitles.mms_origins.fairy.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.vex.death",
+        "type": "event"
+      }
+    ]
+  },
+  "fishman.hurt": {
+    "subtitle": "subtitles.mms_origins.fishman.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "fishman.death": {
+    "subtitle": "subtitles.mms_origins.fishman.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.death",
+        "type": "event"
+      }
+    ]
+  },
+  "fishman.beam": {
+    "subtitle": "subtitles.mms_origins.fishman.beam",
+    "sounds": [
+      {
+        "name": "minecraft:entity.guardian.attack",
+        "type": "event"
+      }
+    ]
+  },
+  "fishman.beam_chain": {
+    "subtitle": "subtitles.mms_origins.fishman.beam_chain",
+    "sounds": [
+      {
+        "name": "minecraft:entity.guardian.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "floran.call_henchmen": {
+    "subtitle": "subtitles.mms_origins.floran.call_henchmen",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_summon",
+        "type": "event"
+      }
+    ]
+  },
+  "floran_henchman.spawn": {
+    "subtitle": "subtitles.mms_origins.floran_henchman.spawn",
+    "sounds": [
+      {
+        "name": "minecraft:entity.creaking.spawn",
+        "type": "event"
+      }
+    ]
+  },
+  "phantom.hurt": {
+    "subtitle": "subtitles.mms_origins.phantom.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "phantom.death": {
+    "subtitle": "subtitles.mms_origins.phantom.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.death",
+        "type": "event"
+      }
+    ]
+  },
+  "phantom.phase": {
+    "subtitle": "subtitles.mms_origins.phantom.phase",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "phantom.shift_form": {
+    "subtitle": "subtitles.mms_origins.phantom.shift_form",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "phantom.summon": {
+    "subtitle": "subtitles.mms_origins.phantom.summon",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.swoop",
+        "type": "event"
+      }
+    ]
+  },
+  "phantom.wail": {
+    "subtitle": "subtitles.mms_origins.phantom.wail",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "piglin.hurt": {
+    "subtitle": "subtitles.mms_origins.piglin.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.piglin.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "piglin.death": {
+    "subtitle": "subtitles.mms_origins.piglin.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.piglin.death",
+        "type": "event"
+      }
+    ]
+  },
+  "piglin.zombified_hurt": {
+    "subtitle": "subtitles.mms_origins.piglin.zombified_hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.zombified_piglin.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "piglin.zombified_death": {
+    "subtitle": "subtitles.mms_origins.piglin.zombified_death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.zombified_piglin.death",
+        "type": "event"
+      }
+    ]
+  },
+  "piglin.zombify": {
+    "subtitle": "subtitles.mms_origins.piglin.zombify",
+    "sounds": [
+      {
+        "name": "minecraft:entity.piglin.death",
+        "type": "event"
+      }
+    ]
+  },
+  "piglin.cure_start": {
+    "subtitle": "subtitles.mms_origins.piglin.cure_start",
+    "sounds": [
+      {
+        "name": "minecraft:entity.zombie_villager.cure",
+        "type": "event"
+      }
+    ]
+  },
+  "piglin.cured": {
+    "subtitle": "subtitles.mms_origins.piglin.cured",
+    "sounds": [
+      {
+        "name": "minecraft:entity.zombie_villager.converted",
+        "type": "event"
+      }
+    ]
+  },
+  "shulk.hurt": {
+    "subtitle": "subtitles.mms_origins.shulk.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.shulker.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "shulk.death": {
+    "subtitle": "subtitles.mms_origins.shulk.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.shulker.death",
+        "type": "event"
+      }
+    ]
+  },
+  "shulk.shell_crack": {
+    "subtitle": "subtitles.mms_origins.shulk.shell_crack",
+    "sounds": [
+      {
+        "name": "minecraft:entity.zombie.break_wooden_door",
+        "type": "event"
+      }
+    ]
+  },
+  "shulk.shell_grow": {
+    "subtitle": "subtitles.mms_origins.shulk.shell_grow",
+    "sounds": [
+      {
+        "name": "minecraft:entity.shulker.open",
+        "type": "event"
+      }
+    ]
+  },
+  "shulk.shoot": {
+    "subtitle": "subtitles.mms_origins.shulk.shoot",
+    "sounds": [
+      {
+        "name": "minecraft:entity.shulker.shoot",
+        "type": "event"
+      }
+    ]
+  },
+  "truffle.hurt": {
+    "subtitle": "subtitles.mms_origins.truffle.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "truffle.death": {
+    "subtitle": "subtitles.mms_origins.truffle.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.death",
+        "type": "event"
+      }
+    ]
+  },
+  "blazeborn.eat_fuel": {
+    "subtitle": "subtitles.mms_origins.blazeborn.eat_fuel",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.shoot",
+        "type": "event"
+      }
+    ]
+  },
+  "blazeborn.eat_magma": {
+    "subtitle": "subtitles.mms_origins.blazeborn.eat_magma",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.shoot",
+        "type": "event"
+      }
+    ]
   }
 }

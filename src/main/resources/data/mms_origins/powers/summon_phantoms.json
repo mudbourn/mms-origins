@@ -55,7 +55,7 @@
 				},
 				{
 					"type": "origins:execute_command",
-					"command": "playsound entity.phantom.swoop player @a ~ ~ ~ 2 0.7"
+					"command": "playsound mms_origins:phantom.summon player @a ~ ~ ~ 2 0.7"
 				}
 			]
 		}

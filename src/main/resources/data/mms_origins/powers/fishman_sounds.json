@@ -12,11 +12,11 @@
 			},
 			"if_action": {
 				"type": "origins:play_sound",
-				"sound": "minecraft:entity.cod.hurt"
+				"sound": "mms_origins:fishman.hurt"
 			},
 			"else_action": {
 				"type": "origins:play_sound",
-				"sound": "minecraft:entity.cod.death"
+				"sound": "mms_origins:fishman.death"
 			}
 		},
 		"cooldown": 1

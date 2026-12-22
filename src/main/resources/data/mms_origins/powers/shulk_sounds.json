@@ -12,11 +12,11 @@
 			},
 			"if_action": {
 				"type": "origins:play_sound",
-				"sound": "minecraft:entity.shulker.hurt"
+				"sound": "mms_origins:shulk.hurt"
 			},
 			"else_action": {
 				"type": "origins:play_sound",
-				"sound": "minecraft:entity.shulker.death"
+				"sound": "mms_origins:shulk.death"
 			}
 		},
 		"cooldown": 1
