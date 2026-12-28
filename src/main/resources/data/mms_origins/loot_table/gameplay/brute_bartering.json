@@ -58,18 +58,14 @@
           "type": "minecraft:item",
           "weight": 4,
           "name": "minecraft:diamond_shovel",
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot",
-              "conditions": [
-                {
-                  "condition": "minecraft:random_chance",
-                  "chance": 0.5
-                }
-              ]
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "options": "#minecraft:on_random_loot",
+            "condition": {
+              "type": "minecraft:random_chance",
+              "chance": 0.5
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
@@ -110,23 +106,19 @@
           "type": "minecraft:item",
           "weight": 8,
           "name": "minecraft:book",
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
-            }
-          ]
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "options": "#minecraft:on_random_loot"
+          }
         },
         {
           "type": "minecraft:item",
           "weight": 6,
           "name": "minecraft:crossbow",
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
-            }
-          ]
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "options": "#minecraft:on_random_loot"
+          }
         },
         {
           "type": "minecraft:item",
@@ -142,97 +134,75 @@
           "type": "minecraft:item",
           "weight": 8,
           "name": "minecraft:iron_sword",
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
-            }
-          ]
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "options": "#minecraft:on_random_loot"
+          }
         },
         {
           "type": "minecraft:item",
           "weight": 8,
           "name": "minecraft:golden_axe",
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot",
-              "conditions": [
-                {
-                  "condition": "minecraft:random_chance",
-                  "chance": 0.5
-                }
-              ]
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "options": "#minecraft:on_random_loot",
+            "condition": {
+              "type": "minecraft:random_chance",
+              "chance": 0.5
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "weight": 6,
           "name": "minecraft:golden_helmet",
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot",
-              "conditions": [
-                {
-                  "condition": "minecraft:random_chance",
-                  "chance": 0.5
-                }
-              ]
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "options": "#minecraft:on_random_loot",
+            "condition": {
+              "type": "minecraft:random_chance",
+              "chance": 0.5
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "weight": 6,
           "name": "minecraft:golden_chestplate",
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot",
-              "conditions": [
-                {
-                  "condition": "minecraft:random_chance",
-                  "chance": 0.5
-                }
-              ]
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "options": "#minecraft:on_random_loot",
+            "condition": {
+              "type": "minecraft:random_chance",
+              "chance": 0.5
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "weight": 6,
           "name": "minecraft:golden_leggings",
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot",
-              "conditions": [
-                {
-                  "condition": "minecraft:random_chance",
-                  "chance": 0.5
-                }
-              ]
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "options": "#minecraft:on_random_loot",
+            "condition": {
+              "type": "minecraft:random_chance",
+              "chance": 0.5
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "weight": 6,
           "name": "minecraft:golden_boots",
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot",
-              "conditions": [
-                {
-                  "condition": "minecraft:random_chance",
-                  "chance": 0.5
-                }
-              ]
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "options": "#minecraft:on_random_loot",
+            "condition": {
+              "type": "minecraft:random_chance",
+              "chance": 0.5
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
