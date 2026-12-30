@@ -1,0 +1,47 @@
+{
+  "type": "origins:attribute",
+  "modifiers": [
+    {
+      "name": "Mage spell power bonus",
+      "attribute": "spell_power:arcane",
+      "value": 0.05,
+      "operation": "multiply_base"
+    },
+    {
+      "name": "Mage spell power bonus",
+      "attribute": "spell_power:fire",
+      "value": 0.05,
+      "operation": "multiply_base"
+    },
+    {
+      "name": "Mage spell power bonus",
+      "attribute": "spell_power:frost",
+      "value": 0.05,
+      "operation": "multiply_base"
+    },
+    {
+      "name": "Mage spell power bonus",
+      "attribute": "spell_power:healing",
+      "value": 0.05,
+      "operation": "multiply_base"
+    },
+    {
+      "name": "Mage spell power bonus",
+      "attribute": "spell_power:water",
+      "value": 0.05,
+      "operation": "multiply_base"
+    },
+    {
+      "name": "Mage spell power bonus",
+      "attribute": "spell_power:earth",
+      "value": 0.05,
+      "operation": "multiply_base"
+    },
+    {
+      "name": "Mage spell power bonus",
+      "attribute": "spell_power:air",
+      "value": 0.05,
+      "operation": "multiply_base"
+    }
+  ]
+}

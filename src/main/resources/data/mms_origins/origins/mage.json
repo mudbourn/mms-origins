@@ -1,0 +1,9 @@
+{
+  "powers": [
+    "mms_origins:more_spell_power",
+    "mms_origins:more_spell_haste"
+  ],
+  "icon": "minecraft:enchanted_book",
+  "order": 12,
+  "impact": 0
+}

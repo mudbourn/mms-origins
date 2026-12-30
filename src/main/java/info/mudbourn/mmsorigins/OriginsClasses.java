@@ -24,7 +24,6 @@ public final class OriginsClasses {
     /** Namespace Jobs+ registers its jobs under. */
     public static final String JOBS_NAMESPACE = "jobsplus";
 
-    /** Every class origin in the class layer. */
     private static final Set<String> CLASSES = Set.of(
         "archer",
         "beastmaster",
@@ -34,6 +33,7 @@ public final class OriginsClasses {
         "explorer",
         "farmer",
         "lumberjack",
+        "mage",
         "merchant",
         "miner",
         "nitwit",

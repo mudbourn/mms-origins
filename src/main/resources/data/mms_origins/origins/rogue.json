@@ -4,7 +4,7 @@
     "mms_origins:stealth",
     "mms_origins:stealth_descriptor"
   ],
-  "icon": "minecraft:leather_helmet",
+  "icon": "basicweapons:iron_dagger",
   "order": 12,
   "impact": 0
 }
